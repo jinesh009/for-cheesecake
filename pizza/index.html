@@ -230,7 +230,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
   <p class="sentmsg" id="st" aria-live="polite"></p>
   <div class="calrow">
     <a class="btn cal" id="gcal" href="https://calendar.google.com/" target="_blank" rel="noopener">📅 Add to Google Calendar</a>
-    <a class="btn cal" id="ical" href="#" download="pizza-at-pitsa.ics">🗓️ Add to Apple / other calendar</a>
   </div>
   <p class="small" style="margin:-4px 0 14px">So you don't forget. (Not that you would. Right? 😏)</p>
   <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener" hidden>Send it on WhatsApp 🍕</a>
@@ -294,9 +293,6 @@ $('#n3').addEventListener('click',()=>{
   const d=S.dayDate,h=parseInt(S.time)+12,z=(hr)=>new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),hr-5,-30)).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
   const st=z(h),en=z(21),title='🍕 Pizza at Pitsa',info='Pizza hangout 😄 Toppings: '+tops+'. Sides: '+sides+'. Drink: '+S.drink+'.';
   $('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+st+'/'+en+'&location=Pitsa&details='+encodeURIComponent(info);
-  const ix=t=>t.replace(/([,;\\])/g,'\\$1');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//invites//EN','BEGIN:VEVENT','UID:pitsa-'+Date.now()+'@invites','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+st,'DTEND:'+en,'SUMMARY:'+title,'LOCATION:Pitsa','DESCRIPTION:'+ix(info),'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Pizza in 2 hours 🍕','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  $('#ical').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
   go('p4');burst(55);setTimeout(()=>burst(25),1500);
   send({_subject:'🍕 Cheesecake placed her Pitsa order!',day:S.day,meet_at:S.time+' (till 9)',toppings:tops,sides:sides,drink:S.drink});
 });
