@@ -24,7 +24,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .ghost::after,.back::after,.d::after,.v::after,.sw::after,.calh button::after{display:none}
 .w{display:inline-block;animation:wd .7s var(--spring) both}
 @keyframes wd{from{opacity:0;transform:translateY(.45em) rotate(4deg)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
@@ -320,7 +319,7 @@ const SENDING='Answers bhej rahe hain… 💌',SENT='Tumhare answers mere paas p
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const TIME='10:30–11 am → 8–9 pm';
 const S={tries:0,dates:new Set(),vibes:new Set(),ex:80};
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm=false; /* animations always on, whatever the phone's motion setting */
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function words(el){if(calm)return;el.innerHTML=el.textContent.split(' ').map((w,i)=>'<span class="w" style="animation-delay:'+(i*.07)+'s">'+esc(w)+'</span>').join(' ')}
 const go=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));const h=$('#'+id).querySelector('.wt');if(h)words(h);window.scrollTo(0,0)};

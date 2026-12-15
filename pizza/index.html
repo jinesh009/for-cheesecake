@@ -20,7 +20,6 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--basil);outline-o
 button:disabled{opacity:.4;cursor:not-allowed}
 .w{display:inline-block;animation:wd .6s var(--spring) both}
 @keyframes wd{from{opacity:0;transform:translateY(.5em) scale(.85)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
@@ -202,6 +201,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .small{font-size:14px;margin:12px 0 0}
 .sentmsg{font-weight:800;color:var(--ink);background:var(--tint);border-radius:16px;padding:12px 14px;margin:0 0 12px}
 .wa[hidden]{display:none}
+.calrow{display:grid;gap:10px;margin:0 0 12px}
+.cal{width:100%;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.cal:active{box-shadow:0 1px 0 var(--line)}
 .ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none;margin-top:8px}
 </style>
 <section class="scr" id="p4">
@@ -226,6 +228,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
   <p class="note">Cheesy? Obviously, it's pizza. You bring the smile, I'll bring the appetite. Fair warning: I might look at you more than the pizza. See you there 😊</p>
   <p class="sig">— the extra-cheese guy 😉</p>
   <p class="sentmsg" id="st" aria-live="polite"></p>
+  <div class="calrow">
+    <a class="btn cal" id="gcal" href="https://calendar.google.com/" target="_blank" rel="noopener">📅 Add to Google Calendar</a>
+    <a class="btn cal" id="ical" href="#" download="pizza-at-pitsa.ics">🗓️ Add to Apple / other calendar</a>
+  </div>
+  <p class="small" style="margin:-4px 0 14px">So you don't forget. (Not that you would. Right? 😏)</p>
   <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener" hidden>Send it on WhatsApp 🍕</a>
 </section>
 
@@ -238,8 +245,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 const FORM='https://formspree.io/f/xwlbbyjj'; /* <- paste your Formspree link here */
 const SENDING='Sending your order to the kitchen… 🍕',SENT='Order received by the kitchen (me) ✓ See you at Pitsa 😄',FAILED='Oops, couldn\'t send it. Tap below to WhatsApp it instead 👇';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const S={day:'',time:'5 pm',tops:new Set(['Extra cheese']),sides:new Set(),drink:'Coke'};
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S={dayDate:null,day:'',time:'5 pm',tops:new Set(['Extra cheese']),sides:new Set(),drink:'Coke'};
+const calm=false; /* animations always on, whatever the phone's motion setting */
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function words(el){if(calm)return;el.innerHTML=el.textContent.split(' ').map((w,i)=>'<span class="w" style="animation-delay:'+(i*.07)+'s">'+esc(w)+'</span>').join(' ')}
 const go=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));const h=$('#'+id).querySelector('.wt');if(h)words(h);window.scrollTo(0,0)};
@@ -255,7 +262,7 @@ const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate())
 const D=[...Array(12)].map((_,i)=>new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i));
 const lab=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
 $('#days').innerHTML=D.map((d,i)=>'<button class="day" data-i="'+i+'" aria-pressed="false">'+(i===0?'Today':i===1?'Tmrw':d.toLocaleDateString('en-IN',{weekday:'short'}))+'<b>'+d.getDate()+'</b>'+d.toLocaleDateString('en-IN',{month:'short'})+'</button>').join('');
-$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;S.day=lab(D[b.dataset.i]);
+$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;S.dayDate=D[b.dataset.i];S.day=lab(S.dayDate);
   $$('.day').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});$('#n2').disabled=false});
 $('#times').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.time=b.dataset.t;$$('#times .chip').forEach(c=>c.classList.toggle('sel',c===b))});
 $('#n2').addEventListener('click',()=>go('p3'));
@@ -283,6 +290,13 @@ $('#n3').addEventListener('click',()=>{
   $('#rd').textContent=S.day;$('#rt').textContent=S.time+' → till 9';$('#rto').textContent=tops;$('#rs').textContent=sides;$('#rdr').textContent=S.drink;
   msg='🍕 Pizza at Pitsa: YES!\n\n📅 '+S.day+'\n⏰ Meet at '+S.time+', hanging out till 9\n🧀 Toppings: '+tops+'\n🥖 Sides: '+sides+'\n🥤 Drink: '+S.drink+'\n\nSee you there 😄';
   $('#wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  /* calendar event: meet time -> 9 pm, India time, stored as UTC */
+  const d=S.dayDate,h=parseInt(S.time)+12,z=(hr)=>new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),hr-5,-30)).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const st=z(h),en=z(21),title='🍕 Pizza at Pitsa',info='Pizza hangout 😄 Toppings: '+tops+'. Sides: '+sides+'. Drink: '+S.drink+'.';
+  $('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+st+'/'+en+'&location=Pitsa&details='+encodeURIComponent(info);
+  const ix=t=>t.replace(/([,;\\])/g,'\\$1');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//invites//EN','BEGIN:VEVENT','UID:pitsa-'+Date.now()+'@invites','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+st,'DTEND:'+en,'SUMMARY:'+title,'LOCATION:Pitsa','DESCRIPTION:'+ix(info),'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Pizza in 2 hours 🍕','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  $('#ical').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
   go('p4');burst(55);setTimeout(()=>burst(25),1500);
   send({_subject:'🍕 Cheesecake placed her Pitsa order!',day:S.day,meet_at:S.time+' (till 9)',toppings:tops,sides:sides,drink:S.drink});
 });
