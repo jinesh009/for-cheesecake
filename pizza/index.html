@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Special delivery</title>
+<meta name="claude:search" content="A cozy pizzeria-style pizza hangout invitation: cheese-yellow ground with a red gingham tablecloth pattern, a cream card with a melting cheese edge and chunky rounded lettering. The viewer opens an animated pizza box, says yes to pizza, picks a day and meet-up time, builds an order and gets a receipt with flirty one-liners to send back on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:light-dark(#ffd25e,#2a160b);--check:light-dark(#d93a2630,#d93a2638);--card:light-dark(#fffaf0,#3a2112);--ink:light-dark(#3b1d0e,#ffe9c2);--soft:light-dark(#7a5232,#e3be88);--line:light-dark(#f0d9a8,#5d3a20);--tint:light-dark(#fff1cc,#4a2b16);--red:#d93a26;--redd:#a3271a;--cheese:#ffc94a;--basil:#3f9b4a;--spring:cubic-bezier(.2,1.4,.4,1)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(90deg,var(--check) 50%,transparent 0),linear-gradient(var(--check) 50%,transparent 0);background-size:56px 56px;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;padding:36px 16px 28px;min-height:100vh;min-height:100dvh}
+h1,h2{font:400 clamp(32px,7.5vw,46px)/1.05 "Lilita One",Impact,sans-serif;margin:.2em 0 .35em;text-wrap:balance;color:var(--red)}
+h2{font-size:clamp(28px,6.5vw,38px)}
+p{margin:0 0 1em;color:var(--soft)}
+button,.btn{font:800 17px Nunito,system-ui,sans-serif;border:0;border-radius:999px;padding:12px 26px;min-height:50px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 var(--redd);transition:transform .25s var(--spring),box-shadow .2s}
+button:not(:disabled):active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--redd)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--basil);outline-offset:4px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.w{display:inline-block;animation:wd .6s var(--spring) both}
+@keyframes wd{from{opacity:0;transform:translateY(.5em) scale(.85)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.tops{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.tops svg{position:absolute;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(10px,-24px) rotate(25deg)}}
+.wrap{position:relative;z-index:1;width:min(460px,100%)}
+.card{position:relative;background:var(--card);border-radius:30px;box-shadow:0 14px 0 -4px light-dark(#e8a93a,#170b05),0 34px 60px -26px #0008;text-align:center}
+.drip{display:block;width:100%;height:auto;margin-bottom:-2px;border-radius:30px 30px 0 0}
+.in{padding:4px clamp(20px,5vw,32px) clamp(22px,5vw,32px)}
+.stk{position:absolute;z-index:3;top:-18px;right:-8px;background:var(--red);color:#fff;font:400 16px/1.1 "Lilita One",Impact,sans-serif;padding:10px 12px;border-radius:50%;width:76px;height:76px;display:grid;place-items:center;text-align:center;rotate:12deg;box-shadow:0 4px 0 var(--redd);animation:stk 3s ease-in-out infinite alternate}
+@keyframes stk{to{transform:translateY(-5px) rotate(6deg)}}
+.scr{display:none}.scr.on{display:block;animation:sin .7s var(--spring)}
+@keyframes sin{from{opacity:0;transform:translateY(24px) scale(.95)}}
+.art{display:block;margin:0 auto 6px;width:min(250px,72%);height:auto;overflow:visible}
+.bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.kick{font-weight:800;color:var(--ink);margin:0 0 2px;font-size:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.alt{background:var(--cheese);color:#3b1d0e;box-shadow:0 5px 0 #d99a1f}
+.alt:not(:disabled):active{box-shadow:0 1px 0 #d99a1f}
+.back{margin-top:12px;background:none;box-shadow:none;color:var(--soft);font-weight:700;min-height:44px;padding:8px 14px}
+.lbl{font:400 19px "Lilita One",Impact,sans-serif;color:var(--ink);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 18px}
+.chip{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:8px 15px;min-height:44px;font-size:16px;font-weight:700}
+.chip.sel{background:var(--red);color:#fff;border-color:var(--red);animation:pop .4s var(--spring)}
+.chip.sel::before{content:"✓ "}
+@keyframes pop{50%{transform:scale(1.12)}}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.day{display:block;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;border-radius:18px;padding:8px 4px;font-size:13.5px;font-weight:700;line-height:1.2;min-height:64px}
+.day b{display:block;font:400 22px/1.15 "Lilita One",Impact,sans-serif}
+.day.sel{background:var(--red);color:#fff;border-color:var(--red);animation:pop .4s var(--spring)}
+.tip{background:var(--tint);border-radius:18px;padding:12px 16px;font-size:15.5px;line-height:1.45;color:var(--ink);margin:0 0 18px;text-align:left}
+.tip b{color:var(--red)}
+#pn{min-height:1.4em;font-weight:800;color:var(--basil);margin:-8px 0 12px}
+.fh{position:fixed;bottom:-40px;z-index:9;pointer-events:none;animation:up var(--t) ease-in forwards}
+@keyframes up{to{transform:translate(var(--x),-115vh) rotate(var(--r));opacity:0}}
+</style>
+
+<div class="tops" aria-hidden="true">
+  <svg viewBox="0 0 40 40" style="width:64px;left:4%;top:10%"><circle cx="20" cy="20" r="17" fill="#c23a24"/><circle cx="14" cy="15" r="3" fill="#e2664d"/><circle cx="25" cy="24" r="2.5" fill="#e2664d"/></svg>
+  <svg viewBox="0 0 40 24" style="width:58px;right:7%;top:16%;animation-delay:-3s"><ellipse cx="20" cy="12" rx="18" ry="9" fill="#3f9b4a"/><path d="M4 12h32" stroke="#2f7a38" stroke-width="2"/></svg>
+  <svg viewBox="0 0 40 40" style="width:48px;right:12%;bottom:12%;animation-delay:-5s"><circle cx="20" cy="20" r="17" fill="#c23a24"/><circle cx="14" cy="15" r="3" fill="#e2664d"/></svg>
+  <svg viewBox="0 0 40 24" style="width:46px;left:9%;bottom:16%;animation-delay:-1.5s"><ellipse cx="20" cy="12" rx="18" ry="9" fill="#3f9b4a"/><path d="M4 12h32" stroke="#2f7a38" stroke-width="2"/></svg>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pz" viewBox="0 0 200 200">
+    <circle cx="100" cy="104" r="94" fill="#00000018"/>
+    <circle cx="100" cy="100" r="94" fill="#e3a24f"/><circle cx="100" cy="100" r="90" fill="none" stroke="#f0bb6a" stroke-width="3"/>
+    <circle cx="100" cy="100" r="80" fill="#d93a26"/>
+    <path d="M100 26c22 0 30 10 44 12s30 22 30 40-8 24-4 40-18 38-40 42-28-6-46-2-38-12-44-34 6-26 2-44 18-38 32-44 14-10 26-10z" fill="#ffcf5a"/>
+    <g fill="#b8321f"><circle cx="70" cy="70" r="11"/><circle cx="136" cy="76" r="11"/><circle cx="60" cy="120" r="11"/><circle cx="118" cy="140" r="11"/><circle cx="150" cy="118" r="10"/><circle cx="98" cy="104" r="10"/></g>
+    <g fill="#e0614a"><circle cx="67" cy="67" r="3"/><circle cx="133" cy="73" r="3"/><circle cx="57" cy="117" r="3"/><circle cx="115" cy="137" r="3"/><circle cx="147" cy="115" r="3"/><circle cx="95" cy="101" r="3"/></g>
+    <g fill="#3f9b4a"><ellipse cx="84" cy="146" rx="9" ry="5" transform="rotate(40 84 146)"/><ellipse cx="146" cy="96" rx="9" ry="5" transform="rotate(70 146 96)"/><ellipse cx="54" cy="94" rx="8" ry="4.5" transform="rotate(10 54 94)"/><ellipse cx="122" cy="112" rx="7" ry="4" transform="rotate(-30 122 112)"/></g>
+    <g stroke="#e3a24f" stroke-width="3"><path d="M100 100L53 18.6M100 100L147 18.6M100 100H190M100 100L147 181.4M100 100L53 181.4M100 100H10"/></g>
+  </symbol>
+</svg>
+
+<div class="wrap">
+<span class="stk" aria-hidden="true">hot &amp; fresh</span>
+<main class="card">
+<svg class="drip" viewBox="0 0 460 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffc94a" d="M0 0H460V14C446 14 444 30 432 30S420 14 404 14 388 40 372 40 358 14 340 14 326 24 312 24 300 14 284 14 268 34 252 34 238 14 222 14 208 22 196 22 184 14 168 14 152 42 136 42 122 14 106 14 92 26 80 26 68 14 52 14 38 32 26 32 14 14 0 14Z"/></svg>
+<div class="in">
+
+<!-- 0 · Box -->
+<style>
+#box #lid{transform-box:fill-box;transform-origin:50% 0;transition:transform .8s var(--spring)}
+#box.opened #lid{transform:scaleY(-.28)}
+#box .steam path{animation:st 2.2s ease-in-out infinite}
+#box .steam path:nth-child(2){animation-delay:-.7s}#box .steam path:nth-child(3){animation-delay:-1.4s}
+@keyframes st{50%{transform:translateY(-7px);opacity:.35}}
+#box.opened{animation:none}
+</style>
+<section class="scr on" id="p0">
+  <svg class="art bob" id="box" viewBox="0 0 240 190" aria-hidden="true">
+    <g class="steam" stroke="#d9b37a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8">
+      <path d="M90 34c-8-8 8-14 0-24"/><path d="M120 30c-8-8 8-14 0-24"/><path d="M150 34c-8-8 8-14 0-24"/>
+    </g>
+    <ellipse cx="120" cy="182" rx="100" ry="7" fill="#0000001c"/>
+    <rect x="16" y="52" width="208" height="122" rx="10" fill="#d4a462"/>
+    <rect x="22" y="48" width="196" height="116" rx="8" fill="#e8c48a"/>
+    <use href="#pz" x="64" y="50" width="112" height="112"/>
+    <g id="lid">
+      <rect x="16" y="44" width="208" height="122" rx="10" fill="#f2d3a0"/>
+      <rect x="28" y="56" width="184" height="98" rx="6" fill="none" stroke="#dcb47a" stroke-width="3"/>
+      <circle cx="120" cy="96" r="32" fill="#fffaf0" stroke="#d93a26" stroke-width="4"/>
+      <text x="120" y="102" text-anchor="middle" font-family="'Lilita One',Impact,sans-serif" font-size="20" fill="#d93a26">PITSA</text>
+      <path transform="translate(113 106) scale(.58)" fill="#d93a26" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/>
+      <text x="120" y="146" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11.5" fill="#a07a44">Hot &amp; cheesy · handle it easy</text>
+    </g>
+  </svg>
+  <h1 class="wt">Special delivery for cheesecake</h1>
+  <p>Warning: contents are hot. So is the person who sent this.</p>
+  <button id="open">Open the box 🍕</button>
+</section>
+
+<!-- 1 · Question -->
+<style>
+.pza{display:block;width:min(220px,64%);margin:0 auto 6px;overflow:visible}
+.slice{animation:pull 2.6s ease-in-out infinite}
+@keyframes pull{0%,15%,100%{transform:translate(0,0)}45%,70%{transform:translate(0,-26px) rotate(-3deg)}}
+.str{transform-box:fill-box;transform-origin:50% 100%;animation:str 2.6s ease-in-out infinite}
+@keyframes str{0%,15%,100%{transform:scaleY(0)}45%,70%{transform:scaleY(1)}}
+</style>
+<section class="scr" id="p1">
+  <svg class="pza" viewBox="0 0 200 200" aria-hidden="true">
+    <use href="#pz" x="0" y="0" width="200" height="200"/>
+    <path d="M100 100L53 18.6A94 94 0 0 1 147 18.6Z" fill="#f6e1b8"/>
+    <g stroke="#ffcf5a" stroke-width="3.5" stroke-linecap="round"><path class="str" d="M88 92V66"/><path class="str" d="M100 98V60" style="animation-delay:.08s"/><path class="str" d="M112 92V66" style="animation-delay:.04s"/></g>
+    <g class="slice">
+      <path d="M100 100L53 18.6A94 94 0 0 1 147 18.6Z" fill="#e3a24f"/>
+      <path d="M100 96L60 30.7A80 80 0 0 1 140 30.7Z" fill="#ffcf5a"/>
+      <circle cx="100" cy="48" r="10" fill="#b8321f"/><circle cx="97" cy="45" r="3" fill="#e0614a"/>
+      <circle cx="82" cy="36" r="7" fill="#b8321f"/><ellipse cx="117" cy="36" rx="8" ry="4.5" fill="#3f9b4a" transform="rotate(-20 117 36)"/>
+    </g>
+  </svg>
+  <p class="kick">I've been craving two things lately. One of them is pizza.</p>
+  <h1 class="wt">Pizza at Pitsa with me, cheesecake?</h1>
+  <div class="row">
+    <button class="yes">Yes 🍕</button>
+    <button class="yes alt">Extra cheese YES</button>
+  </div>
+  <p style="margin:16px 0 0">There's no "no" on this menu. I checked.</p>
+</section>
+
+<!-- 2 · When -->
+<section class="scr" id="p2">
+  <h2 class="wt">Pick a day. I'll clear my schedule.</h2>
+  <p>Any day works for pizza. Pick the one that works for you.</p>
+  <div class="days" id="days"></div>
+  <p class="lbl">Meet me at</p>
+  <div class="chips" id="times">
+    <button class="chip" data-t="4 pm">4 pm</button>
+    <button class="chip sel" data-t="5 pm">5 pm</button>
+    <button class="chip" data-t="6 pm">6 pm</button>
+    <button class="chip" data-t="7 pm">7 pm</button>
+  </div>
+  <div class="tip">🕘 <b>And we hang out till 9.</b> Good pizza takes time. So does staring at you.</div>
+  <button id="n2" disabled>Next →</button><br>
+  <button class="back" data-go="p1">← back</button>
+</section>
+
+<!-- 3 · Order -->
+<section class="scr" id="p3">
+  <h2 class="wt">Build your pizza</h2>
+  <p>Order whatever you want. I already got the best thing on the menu: your yes.</p>
+  <p class="lbl">Toppings</p>
+  <div class="chips" id="tops"></div>
+  <p id="pn" aria-live="polite"></p>
+  <p class="lbl">On the side</p>
+  <div class="chips" id="sides"></div>
+  <p class="lbl">To drink</p>
+  <div class="chips" id="drinks"></div>
+  <button id="n3">Place the order 🍕</button><br>
+  <button class="back" data-go="p2">← back</button>
+</section>
+
+<!-- 4 · Receipt -->
+<style>
+.rc{--rcbg:light-dark(#fff,#2a160b);position:relative;background:var(--rcbg);border-radius:18px 18px 0 0;padding:18px 18px 16px;text-align:left;margin:6px 0 32px;box-shadow:0 2px 0 var(--line);animation:print 1s var(--spring) both}
+.rc::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 8px 12px,transparent 7px,var(--rcbg) 7.5px) 0 0/16px 12px}
+@keyframes print{from{opacity:0;transform:translateY(-50px) scaleY(.6)}}
+.rc h3{font:400 26px/1.1 "Lilita One",Impact,sans-serif;color:var(--red);margin:0 0 2px}
+.rc small{color:var(--soft);font-weight:700}
+.rc dl{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;border-top:2px dashed var(--line);padding-top:12px}
+.rc dt{font-weight:800;font-size:14px;color:var(--soft)}.rc dd{margin:0;font-weight:700;text-align:right}
+.tot{border-top:2px dashed var(--line);margin-top:12px;padding-top:10px;display:flex;justify-content:space-between;gap:10px;font-weight:800;flex-wrap:wrap}
+.tot span:last-child{color:var(--red)}
+.stamp{position:absolute;right:12px;top:14px;border:3px solid var(--basil);color:var(--basil);border-radius:10px;padding:0 10px;font:400 16px "Lilita One",Impact,sans-serif;rotate:10deg;animation:slam .5s .9s var(--spring) both}
+@keyframes slam{from{opacity:0;transform:scale(2.8)}}
+.truth{background:var(--cheese);border-radius:22px;padding:16px 18px;margin:0 0 18px;box-shadow:0 6px 0 #d99a1f}
+.truth p{color:#8f2416;font:400 21px/1.2 "Lilita One",Impact,sans-serif;margin:0 0 10px;min-height:2.4em;text-wrap:balance}
+.truth p.flip{animation:flip .5s var(--spring)}
+@keyframes flip{from{opacity:0;transform:rotateX(90deg)}}
+.truth button{min-height:44px;font-size:15px;padding:6px 18px}
+.note{color:var(--ink)}
+.sig{font:400 22px "Lilita One",Impact,sans-serif;color:var(--red);margin:-4px 0 18px}
+.wa{width:100%;background:#1fa855;box-shadow:0 5px 0 #157a3d}
+.small{font-size:14px;margin:12px 0 0}
+.sentmsg{font-weight:800;color:var(--ink);background:var(--tint);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.wa[hidden]{display:none}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none;margin-top:8px}
+</style>
+<section class="scr" id="p4">
+  <div class="rc">
+    <span class="stamp">PAID ✓</span>
+    <h3>Order #001</h3>
+    <small>Pitsa · first of many? 👀</small>
+    <dl>
+      <dt>Item</dt><dd>1 pizza hangout with me</dd>
+      <dt>Day</dt><dd id="rd"></dd>
+      <dt>Time</dt><dd id="rt"></dd>
+      <dt>Toppings</dt><dd id="rto"></dd>
+      <dt>Sides</dt><dd id="rs"></dd>
+      <dt>Drink</dt><dd id="rdr"></dd>
+    </dl>
+    <div class="tot"><span>Total</span><span>On me. You pay in smiles 😏</span></div>
+  </div>
+  <div class="truth">
+    <p id="tl" aria-live="polite">Not saying you're hotter than the oven at Pitsa. But the oven's a little nervous.</p>
+    <button id="more">Another slice of truth 🍕</button>
+  </div>
+  <p class="note">Cheesy? Obviously, it's pizza. You bring the smile, I'll bring the appetite. Fair warning: I might look at you more than the pizza. See you there 😊</p>
+  <p class="sig">— the extra-cheese guy 😉</p>
+  <p class="sentmsg" id="st" aria-live="polite"></p>
+  <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener" hidden>Send it on WhatsApp 🍕</a>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+{
+const FORM='https://formspree.io/f/PASTE_YOUR_FORM_ID'; /* <- paste your Formspree link here */
+const SENDING='Sending your order to the kitchen… 🍕',SENT='Order received by the kitchen (me) ✓ See you at Pitsa 😄',FAILED='Oops, couldn\'t send it. Tap below to WhatsApp it instead 👇';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={day:'',time:'5 pm',tops:new Set(['Extra cheese']),sides:new Set(),drink:'Coke'};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function words(el){if(calm)return;el.innerHTML=el.textContent.split(' ').map((w,i)=>'<span class="w" style="animation-delay:'+(i*.07)+'s">'+esc(w)+'</span>').join(' ')}
+const go=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));const h=$('#'+id).querySelector('.wt');if(h)words(h);window.scrollTo(0,0)};
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function burst(n){if(calm)return;for(let i=0;i<n;i++){const h=document.createElement('span');h.className='fh';h.textContent=['🍕','🧀','✨','🍅','🌿'][i%5];h.style.left=Math.random()*100+'vw';h.style.fontSize=(18+Math.random()*24)+'px';h.style.setProperty('--x',(Math.random()*140-70)+'px');h.style.setProperty('--r',(Math.random()*240-120)+'deg');h.style.setProperty('--t',(2.2+Math.random()*2.2)+'s');h.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)}}
+words($('#p0 .wt'));
+
+$('#open').addEventListener('click',()=>{$('#box').classList.add('opened');$('#open').disabled=true;burst(8);setTimeout(()=>{go('p1');burst(14)},calm?0:1100)});
+$$('.yes').forEach(b=>b.addEventListener('click',()=>{go('p2');burst(35)}));
+
+/* next 12 days */
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const D=[...Array(12)].map((_,i)=>new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i));
+const lab=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+$('#days').innerHTML=D.map((d,i)=>'<button class="day" data-i="'+i+'" aria-pressed="false">'+(i===0?'Today':i===1?'Tmrw':d.toLocaleDateString('en-IN',{weekday:'short'}))+'<b>'+d.getDate()+'</b>'+d.toLocaleDateString('en-IN',{month:'short'})+'</button>').join('');
+$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;S.day=lab(D[b.dataset.i]);
+  $$('.day').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});$('#n2').disabled=false});
+$('#times').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.time=b.dataset.t;$$('#times .chip').forEach(c=>c.classList.toggle('sel',c===b))});
+$('#n2').addEventListener('click',()=>go('p3'));
+
+/* order chips */
+const T=['Extra cheese','Paneer tikka','Sweet corn','Jalapeños','Olives','Mushrooms','Onion & capsicum','Peri-peri','Pineapple'];
+const SD=['Fries','Garlic bread','Cheesy dip','Choco lava cake'];
+const DR=['Coke','Cold coffee','Iced coffee','Just water, I\'m hydrated & cute'];
+const chips=(arr,set)=>arr.map(t=>'<button class="chip'+(set.has(t)?' sel':'')+'" data-v="'+esc(t)+'">'+esc(t)+'</button>').join('');
+$('#tops').innerHTML=chips(T,S.tops);$('#sides').innerHTML=chips(SD,S.sides);$('#drinks').innerHTML=chips(DR,new Set([S.drink]));
+function multi(id,set,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v;set.has(v)?set.delete(v):set.add(v);b.classList.toggle('sel',set.has(v));if(cb)cb()})}
+multi('#tops',S.tops,()=>{$('#pn').textContent=S.tops.has('Pineapple')?'Pineapple?! Bold. I respect it… barely.':''});
+multi('#sides',S.sides);
+$('#drinks').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.drink=b.dataset.v;$$('#drinks .chip').forEach(c=>c.classList.toggle('sel',c===b))});
+
+/* slices of truth */
+const LINES=['Not saying you\'re hotter than the oven at Pitsa. But the oven\'s a little nervous.','I\'d share my last slice with you. Do you understand how rare that is?','If you were a topping, you\'d be extra cheese: the reason everything\'s better.','Pizza is great. Pizza with you? Unfairly better.','Fair warning: I\'m twice as funny with a slice in my hand.','You + me + pizza. Feels like an equation worth testing.','Forget the menu. The best part of the evening is sitting beside you at the table.'];
+let li=0;
+$('#more').addEventListener('click',()=>{li=(li+1)%LINES.length;const p=$('#tl');p.textContent=LINES[li];p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip')});
+
+/* receipt */
+let msg='';
+$('#n3').addEventListener('click',()=>{
+  const tops=[...S.tops].join(', ')||'Chef\'s choice',sides=[...S.sides].join(', ')||'None, just pizza';
+  $('#rd').textContent=S.day;$('#rt').textContent=S.time+' → till 9';$('#rto').textContent=tops;$('#rs').textContent=sides;$('#rdr').textContent=S.drink;
+  msg='🍕 Pizza at Pitsa: YES!\n\n📅 '+S.day+'\n⏰ Meet at '+S.time+', hanging out till 9\n🧀 Toppings: '+tops+'\n🥖 Sides: '+sides+'\n🥤 Drink: '+S.drink+'\n\nSee you there 😄';
+  $('#wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  go('p4');burst(55);setTimeout(()=>burst(25),1500);
+  send({_subject:'🍕 Cheesecake placed her Pitsa order!',day:S.day,meet_at:S.time+' (till 9)',toppings:tops,sides:sides,drink:S.drink});
+});
+async function send(data){const st=$('#st');st.textContent=SENDING;
+  try{if(FORM.includes('PASTE'))throw 0;
+    const r=await fetch(FORM,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(data)});
+    if(!r.ok)throw 0;st.textContent=SENT;}
+  catch(e){st.textContent=FAILED;$('#wa').hidden=false}}
+
+
+}
+</script>
+</body></html>
