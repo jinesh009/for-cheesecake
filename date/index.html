@@ -4,7 +4,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <title>A question for you</title>
-<meta name="claude:search" content="A luxurious, filmy date invitation in deep wine, ivory and gold, written in Hinglish. The viewer opens a wax-sealed letter, answers whether they will go on a date (the No button runs away), picks free days on a calendar, chooses a date mood, says what outfit they will wear, rates their excitement and gets a premiere-style ticket with a blooming bouquet, then sends the answers back on WhatsApp.">
+<meta name="claude:search" content="A luxurious, filmy date invitation in deep wine, ivory and gold, written in Hinglish. The viewer opens a wax-sealed letter, answers whether they will go on a date (the No button runs away), picks free days on a calendar, chooses a date mood (or rolls a dice for a random Mumbai plan), says what outfit they will wear, rates their excitement and gets a premiere-style ticket with a blooming bouquet, then sends the answers back on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -75,8 +75,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   </svg>
   <p class="script" style="margin:0">for cheesecake</p>
   <h1 class="wt">Tumhare liye ek chitthi aayi hai</h1>
-  <p>Ek baar aur poochunga, kyunki tumhara 'haan' sunna achha lagta hai 😌</p>
-  <button id="open">Kholo 💌</button>
+  <button id="open" style="margin-top:4px">Kholo 💌</button>
 </section>
 
 <!-- 1 · The question -->
@@ -100,7 +99,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
     <ellipse cx="6.9" cy="13" rx="1.3" ry=".7" fill="#e35b80"/><ellipse cx="17.1" cy="13" rx="1.3" ry=".7" fill="#e35b80"/>
     <path d="M10.6 13.2q1.4 1.3 2.8 0" stroke="#2a0610" stroke-width=".6" fill="none" stroke-linecap="round"/>
   </svg>
-  <h1 class="wt">Cheesecake, mere saath ek date pe chalogi?</h1>
+  <h1 class="wt">Cheesecake, mere saath date pe chalogi?</h1>
   <div class="ask">
     <button id="yes">Haan</button>
     <button id="no" class="ghost">Nahi</button>
@@ -125,7 +124,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
     <path d="M10 13.2q2 2.6 4 0z" fill="#2a0610"/></g></g>
   </svg>
   <h1 id="rh" class="wt">Ek hi baar mein HAAN?! 😳</h1>
-  <p id="rp">Na socha, na No button ki taraf dekha. Seedha haan. Itna confidence toh filmon ki heroine mein bhi nahi hota, cheesecake. Bold move. I like it.</p>
+  <p id="rp">Na socha, na Nahi button ki taraf dekha. Seedha haan! Aisi entry toh full dhamaka wale hero ki hoti hai, cheesecake 🔥 Bold move. I like it.</p>
   <button data-go="s3">Chalo, aage →</button>
 </section>
 
@@ -180,6 +179,33 @@ button:disabled{opacity:.35;cursor:not-allowed}
   <button class="back" data-go="s3">← peeche</button>
 </section>
 
+<!-- 4b · Random for us -->
+<style>
+.dice{font-size:68px;line-height:1;display:inline-block;margin:2px 0 8px;background:none;border:0;padding:0;min-height:0;cursor:pointer}
+.dice.roll{animation:roll 1s cubic-bezier(.3,1.4,.5,1)}
+@keyframes roll{0%{transform:rotate(0) scale(1)}45%{transform:rotate(420deg) scale(1.35) translateY(-24px)}100%{transform:rotate(720deg) scale(1)}}
+.reels{display:grid;gap:10px;margin:4px 0 14px}
+.reel{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 14px;text-align:left;transition:border-color .2s,box-shadow .2s}
+.reel em{font-style:normal;font-size:24px}
+.reel small{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.reel b{display:block;font:italic 700 21px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--wine);min-height:1.2em}
+.reel.spin b{animation:jit .14s linear infinite}
+@keyframes jit{50%{transform:translateY(-4px);opacity:.55}}
+.reel.done{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold);animation:pop .45s var(--spring)}
+#rl{font-weight:600;color:var(--wine);min-height:1.5em;margin:0 0 14px}
+.rrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+<section class="scr" id="s4b">
+  <div class="dots"><i></i><i class="on"></i><i></i><i></i></div>
+  <h2 class="wt">Random for us 🎲</h2>
+  <p>Kismat ko decide karne do. Dice roll karo, jo aayega wahi plan. Sirf 3 chances, soch samajh ke 😌</p>
+  <button class="dice" id="dice" aria-label="Dice roll karo">🎲</button>
+  <div class="reels" id="reels"></div>
+  <p id="rl" aria-live="polite">Dice pe tap karo!</p>
+  <div class="rrow"><button class="ghost" id="roll">Roll karo 🎲</button><button id="n4b" disabled>Yeh final! 🔒</button></div>
+  <button class="back" data-go="s4">← peeche</button>
+</section>
+
 <!-- 5 · Outfit -->
 <style>
 .twin{display:block;width:min(200px,58%);margin:0 auto 10px}
@@ -216,7 +242,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   </svg>
   <input id="fit" type="text" autocomplete="off" placeholder="jaise: black top, blue jeans…" aria-label="Kya outfit pehenoge?">
   <button id="n5">Aage →</button><br>
-  <button class="back" data-go="s4">← peeche</button>
+  <button class="back" id="b5">← peeche</button>
 </section>
 
 <!-- 6 · Excitement -->
@@ -239,7 +265,7 @@ textarea::placeholder{color:var(--soft)}
   </div>
   <p id="exl" aria-live="polite">Pet mein butterflies 🦋</p>
   <input type="range" id="ex" min="0" max="100" value="80" aria-label="Excitement level">
-  <textarea id="note" placeholder="Kuch batana hai? Cravings, dress code, demands… (optional)"></textarea>
+  <textarea id="note" placeholder="Aur koi farmaish aapki? 😌 (optional)"></textarea>
   <button id="n6">Pakka kar do 💖</button><br>
   <button class="back" data-go="s5">← peeche</button>
 </section>
@@ -286,6 +312,7 @@ textarea::placeholder{color:var(--soft)}
       <dt>Kab</dt><dd id="tw"></dd>
       <dt>Time</dt><dd>10:30–11 am → 8–9 pm</dd>
       <dt>Mood</dt><dd id="tv"></dd>
+      <dt id="tpl" hidden>Random plan</dt><dd id="tp" hidden></dd>
       <dt>Outfit</dt><dd id="tt"></dd>
       <dt>Excitement</dt><dd id="te"></dd>
     </dl>
@@ -351,7 +378,7 @@ yes.addEventListener('click',sayYes);
 function sayYes(){
   if(S.tries>0){
     $('#rh').textContent=S.tries<8?S.tries+(S.tries==1?' koshish':' koshishon')+' ke baad sahi, par haan toh haan hai 😏':'Thoda tadpaya, par haan toh bola 😏';
-    $('#rp').textContent='Tum bhaag sakti ho, par Nahi wala button nahi bhaag paaya. Pata tha, rasgulla jitni meethi ho tum.';
+    $('#rp').textContent='Button bhaag gaya, par kismat se koi bhaag paaya hai kya? Hero ki entry ho chuki hai, music full volume pe hai, aur is picture mein \'Nahi\' ka koi role hi nahi tha 😎🔥';
   }
   go('s2');burst(45);
 }
@@ -387,12 +414,35 @@ $('#n3').addEventListener('click',()=>go('s4'));
 cal();
 
 /* moods, nothing revealed */
-const V=[['⚡','Thoda adventure','Kuch adventurous activity. Bas itna hi bataunga.'],['☕','Lowkey & cozy','Kisi café mein chill, lambi baatein.'],['🎯','Thodi competition','Friendly competition. Haarne wala dessert khilayega.'],['🎬','Thoda filmy','Badi screen wala kuch. Details classified.'],['🌅','Golden hour','Koi khoobsurat jagah, jab aasmaan gulabi ho jaaye.'],['🎁','Surprise me','Tum bas aao, baaki sab mujh pe chhod do.']];
+const RAND='Random for us';
+const V=[['⚡','Thoda adventure','Kuch adventurous activity. Bas itna hi bataunga.'],['🌅','Cozy + sunset','Café mein lambi baatein, phir jab aasmaan gulabi ho jaaye.'],['🎬','Filmy surprise','Thoda filmy, thoda surprise. Details classified 🤫'],['🎲','Random for us','Kismat decide karegi. Dice roll karo, jo aaye wahi plan!']]
 $('#vibes').innerHTML=V.map((v,i)=>'<button class="v" data-i="'+i+'" aria-pressed="false"><em>'+v[0]+'</em><b>'+v[1]+'</b><span>'+v[2]+'</span></button>').join('');
 $('#vibes').addEventListener('click',e=>{const b=e.target.closest('.v');if(!b)return;const n=V[b.dataset.i][1];
   S.vibes.has(n)?S.vibes.delete(n):S.vibes.add(n);b.classList.toggle('sel',S.vibes.has(n));b.setAttribute('aria-pressed',S.vibes.has(n));
   $('#n4').disabled=!S.vibes.size});
-$('#n4').addEventListener('click',()=>go('s5'));
+$('#n4').addEventListener('click',()=>go(S.vibes.has(RAND)?'s4b':'s5'));
+
+/* random-for-us dice */
+const R=[['📍','Kahan','where',['Marine Drive','Bandra Bandstand','Carter Road','Juhu Beach','Colaba & Gateway','Kala Ghoda','Worli Sea Face','Powai Lake','Hill Road, Bandra']],
+ ['🎯','Kya karenge','what',['Arcade games','Bowling','Go-karting','Café hopping','Street food crawl','Pottery workshop','Board game café','Long walk + chai','Photo walk','Live music','Trampoline park','Escape room']],
+ ['🍽️','Kya khayenge','eat',['Vada pav','Pav bhaji','Pani puri','Bun maska + chai','Café brunch','Momos','Falooda','Kulfi','Pizza, phir se 🍕']],
+ ['🚕','Kaise jayenge','travel',['Local train','Kaali-peeli taxi','Auto rickshaw','Metro','Bike ride','BEST bus']]];
+$('#reels').innerHTML=R.map((r,i)=>'<div class="reel" id="r'+i+'"><em>'+r[0]+'</em><div><small>'+r[1]+'</small><b>?</b></div></div>').join('');
+let rolls=0,rolling=false;S.plan=null;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function roll(){if(rolling||rolls>=3)return;rolling=true;rolls++;
+  const d=$('#dice');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');
+  $('#roll').disabled=true;$('#n4b').disabled=true;$('#rl').textContent='Kismat soch rahi hai… 🤔';
+  const out={};
+  R.forEach((r,i)=>{const el=$('#r'+i),b=el.querySelector('b');el.classList.remove('done');el.classList.add('spin');
+    const t=setInterval(()=>{b.textContent=pick(r[3])},70);
+    setTimeout(()=>{clearInterval(t);out[r[2]]=pick(r[3]);b.textContent=out[r[2]];el.classList.remove('spin');el.classList.add('done');
+      if(i===R.length-1){S.plan=out;rolling=false;$('#n4b').disabled=false;$('#roll').disabled=rolls>=3;
+        $('#rl').textContent=rolls<3?(3-rolls)+(3-rolls>1?' chances':' chance')+' bache hain. Pasand aaya toh lock karo!':'Bas! Kismat ka faisla final 😌';burst(18)}},900+i*380)});
+}
+$('#dice').addEventListener('click',roll);$('#roll').addEventListener('click',roll);
+$('#n4b').addEventListener('click',()=>go('s5'));
+$('#b5').addEventListener('click',()=>go(S.vibes.has(RAND)?'s4b':'s4'));
 
 $('#n5').addEventListener('click',()=>go('s6'));
 
@@ -410,11 +460,13 @@ $('#fls').innerHTML=[[58,72,'#9e1239','#6e0f2a'],[100,46,'#c21d4b','#7a1230'],[1
 let msg='';
 $('#n6').addEventListener('click',()=>{
   const dates=[...S.dates].sort().map(fmt).join(', '),vibes=[...S.vibes].join(' + '),note=$('#note').value.trim(),fit=$('#fit').value.trim()||'Surprise 😏';
+  const plan=S.vibes.has(RAND)&&S.plan?'📍 '+S.plan.where+' · 🎯 '+S.plan.what+' · 🍽️ '+S.plan.eat+' · 🚕 '+S.plan.travel:'';
+  $('#tp').textContent=plan;$('#tp').hidden=$('#tpl').hidden=!plan;
   $('#tw').textContent=dates;$('#tv').textContent=vibes;$('#tt').textContent=fit;$('#te').textContent=S.ex+'%';
-  msg='Hey 😄 Maine HAAN bol diya'+(S.tries===0?' (ek hi baar mein 😌)':'')+'!\n\n📅 Free: '+dates+'\n⏰ Time: '+TIME+'\n✨ Mood: '+vibes+'\n👗 Outfit: '+fit+'\n💗 Excitement: '+S.ex+'%'+(note?'\n📝 Note: '+note:'')+'\n\nPhoolon ke liye thanks 💐 Milte hain!';
+  msg='Hey 😄 Maine HAAN bol diya'+(S.tries===0?' (ek hi baar mein 😌)':'')+'!\n\n📅 Free: '+dates+'\n⏰ Time: '+TIME+'\n✨ Mood: '+vibes+(plan?'\n🎲 Random plan: '+plan:'')+'\n👗 Outfit: '+fit+'\n💗 Excitement: '+S.ex+'%'+(note?'\n📝 Farmaish: '+note:'')+'\n\nPhoolon ke liye thanks 💐 Milte hain!';
   $('#wa').href='https://wa.me/?text='+encodeURIComponent(msg);
   go('s7');burst(55);petals(28);setTimeout(()=>burst(25),1600);
-  send({_subject:'💌 Cheesecake ne date ka jawab diya!',said_yes:S.tries===0?'Haan, in one go':'Haan, after '+S.tries+' tries',dates:dates,time:TIME,mood:vibes,outfit:fit,excitement:S.ex+'%',note:note||'-'});
+  send({_subject:'💌 Cheesecake ne date ka jawab diya!',said_yes:S.tries===0?'Haan, in one go':'Haan, after '+S.tries+' tries',dates:dates,time:TIME,mood:vibes,random_plan:plan||'-',outfit:fit,excitement:S.ex+'%',farmaish:note||'-'});
 });
 async function send(data){const st=$('#st');st.textContent=SENDING;
   try{if(FORM.includes('PASTE'))throw 0;
