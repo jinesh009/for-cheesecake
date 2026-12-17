@@ -457,7 +457,7 @@ $('#n4').addEventListener('click',()=>go(S.vibes.has(RAND)?'s4b':'s5'));
 /* random-for-us dice */
 const R=[['📍','Kahan','where',['Marine Drive','Bandra Bandstand','Carter Road','Juhu Beach','Colaba & Gateway','Kala Ghoda','Worli Sea Face','Powai Lake','Hill Road, Bandra']],
  ['🎯','Kya karenge','what',['Arcade games','Bowling','Go-karting','Café hopping','Street food crawl','Pottery workshop','Board game café','Long walk + chai','Photo walk','Live music','Trampoline park','Escape room']],
- ['🍛','Lunch mein kya','eat',['Dal chawal 💛','Veg thali','Paneer butter masala + naan','Chole bhature','Rajma chawal','Pav bhaji','Veg biryani','Masala dosa','White sauce pasta']],
+ ['🍛','Lunch mein kya (pure veg)','eat',['Dal chawal 💛','South Indian','Italian','Continental','Chinese','Mexican','Lebanese']],
  ['🚕','Kaise jayenge','travel',['Local train','Kaali-peeli taxi','Auto rickshaw','Metro','Bike ride','BEST bus']]];
 $('#reels').innerHTML=R.map((r,i)=>'<div class="reel" id="r'+i+'"><em>'+r[0]+'</em><div><small>'+r[1]+'</small><b>?</b></div></div>').join('');
 let rolls=0,rolling=false;S.plan=null;
