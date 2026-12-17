@@ -359,7 +359,7 @@ body.cheaton #s4b{padding-bottom:150px}
 .sh-in .rrow{margin-top:18px}
 </style>
 <div id="cheat" hidden role="dialog" aria-label="Cheat mode">
-  <p>Chances khatam? Thoda cheating karna ho toh… 😏</p>
+  <p id="chT">Chances khatam? Thoda cheating karna ho toh… 😏</p>
   <div class="rrow" style="justify-content:flex-start"><button id="chOpen">Haan, thoda sa 🤫</button><button class="ghost" id="chNo">Nahi</button></div>
 </div>
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-label="Apna plan chuno">
@@ -381,8 +381,8 @@ const S={tries:0,dates:new Set(),vibes:new Set(),ex:80};
 const calm=false; /* animations always on, whatever the phone's motion setting */
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function words(el){if(calm)return;el.innerHTML=el.textContent.split(' ').map((w,i)=>'<span class="w" style="animation-delay:'+(i*.07)+'s">'+esc(w)+'</span>').join(' ')}
-function cheatPop(v){$('#cheat').hidden=!v;document.body.classList.toggle('cheaton',!!v)}
-const go=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));cheatPop(id==='s4b'&&rolls>=3&&!S.cheated&&!S.noCheat);$('#sheet').hidden=true;const h=$('#'+id).querySelector('.wt');if(h)words(h);window.scrollTo(0,0)};
+function cheatPop(v,t){if(v){S.cheatAsked=true;if(t)$('#chT').textContent=t}$('#cheat').hidden=!v;document.body.classList.toggle('cheaton',!!v)}
+const go=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#cheat').hidden=!(id==='s4b'&&S.cheatAsked&&!S.cheated&&!S.noCheat);document.body.classList.toggle('cheaton',!$('#cheat').hidden);$('#sheet').hidden=true;const h=$('#'+id).querySelector('.wt');if(h)words(h);window.scrollTo(0,0)};
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 words($('#s0 .wt'));
 
@@ -457,7 +457,7 @@ $('#n4').addEventListener('click',()=>go(S.vibes.has(RAND)?'s4b':'s5'));
 /* random-for-us dice */
 const R=[['📍','Kahan','where',['Marine Drive','Bandra Bandstand','Carter Road','Juhu Beach','Colaba & Gateway','Kala Ghoda','Worli Sea Face','Powai Lake','Hill Road, Bandra']],
  ['🎯','Kya karenge','what',['Arcade games','Bowling','Go-karting','Café hopping','Street food crawl','Pottery workshop','Board game café','Long walk + chai','Photo walk','Live music','Trampoline park','Escape room']],
- ['🍽️','Kya khayenge','eat',['Vada pav','Pav bhaji','Pani puri','Bun maska + chai','Café brunch','Momos','Falooda','Kulfi','Pizza, phir se 🍕']],
+ ['🥞','Brunch mein kya','eat',['Pancakes','Waffles','French toast','Eggs Benedict','Avocado toast','Shakshuka','Akuri on toast','Big breakfast platter','Croissant + cappuccino']],
  ['🚕','Kaise jayenge','travel',['Local train','Kaali-peeli taxi','Auto rickshaw','Metro','Bike ride','BEST bus']]];
 $('#reels').innerHTML=R.map((r,i)=>'<div class="reel" id="r'+i+'"><em>'+r[0]+'</em><div><small>'+r[1]+'</small><b>?</b></div></div>').join('');
 let rolls=0,rolling=false;S.plan=null;
@@ -470,12 +470,12 @@ function roll(){if(rolling||rolls>=3)return;rolling=true;rolls++;
     const t=setInterval(()=>{b.textContent=pick(r[3])},70);
     setTimeout(()=>{clearInterval(t);out[r[2]]=pick(r[3]);b.textContent=out[r[2]];el.classList.remove('spin');el.classList.add('done');
       if(i===R.length-1){S.plan=out;rolling=false;$('#n4b').disabled=false;$('#roll').disabled=rolls>=3;
-        $('#rl').textContent=rolls<3?(3-rolls)+(3-rolls>1?' chances':' chance')+' bache hain. Pasand aaya toh lock karo!':'Bas! Kismat ka faisla final 😌';burst(18);if(rolls>=3)setTimeout(()=>{if($('#s4b').classList.contains('on'))cheatPop(true)},800)}},900+i*380)});
+        $('#rl').textContent=rolls<3?(3-rolls)+(3-rolls>1?' chances':' chance')+' bache hain. Pasand aaya toh lock karo!':'Bas! Kismat ka faisla final 😌';burst(18);if(rolls>=3)setTimeout(()=>{if($('#s4b').classList.contains('on')&&!S.cheated&&!S.noCheat)cheatPop(true,'Chances khatam? Thoda cheating karna ho toh… 😏')},800)}},900+i*380)});
 }
 $('#dice').addEventListener('click',roll);$('#roll').addEventListener('click',roll);
-$('#n4b').addEventListener('click',()=>go('s5'));
+$('#n4b').addEventListener('click',()=>{if(!S.cheatAsked&&!S.cheated&&!S.noCheat){S.finalPending=true;cheatPop(true,'Pakka final? Ya thoda cheating karna hai… 😏');return}go('s5')});
 /* cheat mode: pick each wheel yourself */
-$('#chNo').addEventListener('click',()=>{S.noCheat=true;cheatPop(false);$('#rl').textContent='Imaandaar! Kismat ka faisla final 😌'});
+$('#chNo').addEventListener('click',()=>{S.noCheat=true;cheatPop(false);$('#rl').textContent='Imaandaar! Kismat ka faisla final 😌';if(S.finalPending)setTimeout(()=>go('s5'),700)});
 $('#chf').innerHTML=R.map((r,i)=>'<label for="cs'+i+'">'+r[0]+' '+r[1]+'</label><select id="cs'+i+'">'+r[3].map(o=>'<option>'+esc(o)+'</option>').join('')+'<option value="__other">Kuch aur… ✍️</option></select><input id="ci'+i+'" type="text" placeholder="Apni choice likho" autocomplete="off" hidden>').join('');
 R.forEach((r,i)=>$('#cs'+i).addEventListener('change',e=>{$('#ci'+i).hidden=e.target.value!=='__other';if(e.target.value==='__other')$('#ci'+i).focus()}));
 $('#chOpen').addEventListener('click',()=>{R.forEach((r,i)=>{const v=S.plan&&S.plan[r[2]];if(v&&r[3].includes(v))$('#cs'+i).value=v});$('#sheet').hidden=false});
@@ -484,7 +484,7 @@ $('#chOk').addEventListener('click',()=>{const out={};
   R.forEach((r,i)=>{const v=$('#cs'+i).value;out[r[2]]=v==='__other'?($('#ci'+i).value.trim()||'Surprise'):v;
     const el=$('#r'+i);el.querySelector('b').textContent=out[r[2]];el.classList.remove('done');void el.offsetWidth;el.classList.add('done')});
   S.plan=out;S.cheated=true;$('#sheet').hidden=true;cheatPop(false);$('#n4b').disabled=false;
-  $('#rl').textContent='Cheating detected 😏 Par chalo, maaf kiya!';burst(16)});
+  $('#rl').textContent='Cheating detected 😏 Par chalo, maaf kiya!';burst(16);if(S.finalPending)setTimeout(()=>go('s5'),1400)});
 $('#b5').addEventListener('click',()=>go(S.vibes.has(RAND)?'s4b':'s4'));
 
 $('#n5').addEventListener('click',()=>go('s6'));
@@ -503,7 +503,7 @@ $('#fls').innerHTML=[[58,72,'#9e1239','#6e0f2a'],[100,46,'#c21d4b','#7a1230'],[1
 let msg='';
 $('#n6').addEventListener('click',()=>{
   const dates=[...S.dates].sort().map(fmt).join(', '),vibes=[...S.vibes].join(' + '),note=$('#note').value.trim(),fit=$('#fit').value.trim()||'Surprise 😏';
-  const plan=S.vibes.has(RAND)&&S.plan?'📍 '+S.plan.where+' · 🎯 '+S.plan.what+' · 🍽️ '+S.plan.eat+' · 🚕 '+S.plan.travel+(S.cheated?' · thodi cheating 😏':''):'';
+  const plan=S.vibes.has(RAND)&&S.plan?'📍 '+S.plan.where+' · 🎯 '+S.plan.what+' · 🥞 '+S.plan.eat+' · 🚕 '+S.plan.travel+(S.cheated?' · thodi cheating 😏':''):'';
   $('#tp').textContent=plan;$('#tp').hidden=$('#tpl').hidden=!plan;
   $('#tw').textContent=dates;$('#tv').textContent=vibes;$('#tt').textContent=fit;$('#te').textContent=S.ex+'%';
   msg='Hey 😄 Maine HAAN bol diya'+(S.tries===0?' (ek hi baar mein 😌)':'')+'!\n\n📅 Free: '+dates+'\n⏰ Time: '+TIME+'\n✨ Mood: '+vibes+(plan?'\n🎲 Random plan: '+plan:'')+'\n👗 Outfit: '+fit+'\n💗 Excitement: '+S.ex+'%'+(note?'\n📝 Farmaish: '+note:'')+'\n\nPhoolon ke liye thanks 💐 Milte hain!';
