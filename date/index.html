@@ -368,8 +368,8 @@ textarea::placeholder{color:var(--soft)}
 #bird.plucked .wg{opacity:0;animation-play-state:paused}
 .fth img{display:block;width:100%;height:auto}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:14;pointer-events:none}
-.ring{position:fixed;width:220px;height:220px;margin:-110px 0 0 -110px;border:4px solid #ecd6a3;border-radius:50%;z-index:13;pointer-events:none;animation:ring .65s ease-out forwards}
-@keyframes ring{from{transform:scale(.1);opacity:1}to{transform:scale(1.5);opacity:0}}
+.ring{position:fixed;width:220px;height:220px;margin:-110px 0 0 -110px;border:4px solid #ecd6a3;border-radius:50%;z-index:13;pointer-events:none;animation:impact .65s ease-out forwards}
+@keyframes impact{from{transform:scale(.1);opacity:1}to{transform:scale(1.5);opacity:0}}
 .fth{position:fixed;z-index:16;pointer-events:none;animation:fall var(--t) cubic-bezier(.2,.6,.4,1) forwards}
 .fth svg{display:block;width:100%;height:auto}
 @keyframes fall{0%{transform:translate(-50%,-50%) rotate(0deg)}25%{transform:translate(calc(-50% + var(--x)*.6),calc(-50% - 70px)) rotate(calc(var(--r)*.3))}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}
