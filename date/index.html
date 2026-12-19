@@ -453,8 +453,8 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
  let WING=uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -120 160 200">'+DEFS+'<g transform="rotate(25)">'+wing+'</g></svg>');
  let FEATHER=uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -16 108 32">'+DEFS+fea(0,96,13,'p',0,0,1)+'</svg>');
  let PARTS=[FEATHER];
- /* preview wing styles: ?w=c fairy glass, ?w=d cupid with hearts, ?w=d0 cupid without hearts */
- const WS=(new URLSearchParams(location.search).get('w')||'').toLowerCase();
+ /* wing style: cupid wings without hearts (default); burst always throws feathers + hearts. ?w=c fairy, ?w=d hearts on wings, ?w=gold old wings */
+ const WS=(new URLSearchParams(location.search).get('w')||'d0').toLowerCase();
  const sv=(vb,body)=>uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'">'+body+'</svg>');
  const HEART='<path d="M0 3 C-9 -4 -6 -12 0 -7 C6 -12 9 -4 0 3Z" fill="#e8607e"/>';
  if(WS==='c'){
@@ -473,7 +473,7 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
      (hearts?'<g transform="translate(-30 -34)">'+HEART+'</g>':'');
    WING=sv('-20 -120 160 200','<g transform="scale(-1.2,1.2)">'+w+'</g>');
    const puff=sv('-4 -14 64 28','<path d="M0 0 C 10 -12 44 -12 58 0 C 44 12 10 12 0 0Z" fill="#fffdf8" stroke="#5a1424" stroke-width="2.4"/><path d="M6 0 L 46 0" stroke="#5a1424" stroke-width="1.6" stroke-linecap="round"/>');
-   PARTS=hearts?[puff,puff,sv('-12 -12 24 24','<g transform="scale(1.4) translate(0 2)">'+HEART+'</g>')]:[puff];
+   PARTS=[puff,puff,sv('-12 -12 24 24','<g transform="scale(1.4) translate(0 2)">'+HEART+'</g>')];
  }
  if(WS)B.classList.add('w-'+WS);
  B.querySelectorAll('.wg').forEach(i=>i.src=WING);
