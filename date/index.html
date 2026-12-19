@@ -364,6 +364,7 @@ textarea::placeholder{color:var(--soft)}
 #bird .wl{left:31.67%;transform-origin:12.5% 60%;animation:fwl .12s ease-in-out infinite alternate}
 @keyframes fwr{from{transform:rotate(-30deg) scaleY(1.04)}to{transform:rotate(26deg) scaleY(.6)}}
 @keyframes fwl{from{transform:scaleX(-1) rotate(-30deg) scaleY(1.04)}to{transform:scaleX(-1) rotate(26deg) scaleY(.6)}}
+#bird.w-c .wg{filter:drop-shadow(0 0 5px rgba(225,205,255,.85));animation-duration:.09s}
 #bird.plucked .wg{opacity:0;animation-play-state:paused}
 .fth img{display:block;width:100%;height:auto}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:14;pointer-events:none}
@@ -449,8 +450,32 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
  [[24,1],[12,0]].forEach(r=>{for(let k=-80;k<=34;k+=19){const t=k*Math.PI/180;wing+=fea(k+8,22-r[1]*3,7,'c',r[0]*Math.cos(t),r[0]*Math.sin(t),0)}});  // scale-like shoulder feathers
  wing+='<ellipse cx="2" cy="-2" rx="13" ry="11" fill="url(#c)" stroke="#6f4c16" stroke-width="1.2"/>';
  const uri=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
- const WING=uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -120 160 200">'+DEFS+'<g transform="rotate(25)">'+wing+'</g></svg>');
- const FEATHER=uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -16 108 32">'+DEFS+fea(0,96,13,'p',0,0,1)+'</svg>');
+ let WING=uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -120 160 200">'+DEFS+'<g transform="rotate(25)">'+wing+'</g></svg>');
+ let FEATHER=uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -16 108 32">'+DEFS+fea(0,96,13,'p',0,0,1)+'</svg>');
+ let PARTS=[FEATHER];
+ /* preview wing styles: ?w=c fairy glass, ?w=d cupid with hearts, ?w=d0 cupid without hearts */
+ const WS=(new URLSearchParams(location.search).get('w')||'').toLowerCase();
+ const sv=(vb,body)=>uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'">'+body+'</svg>');
+ const HEART='<path d="M0 3 C-9 -4 -6 -12 0 -7 C6 -12 9 -4 0 3Z" fill="#e8607e"/>';
+ if(WS==='c'){
+   const fy='<defs><linearGradient id="fy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeaf4" stop-opacity=".95"/><stop offset=".5" stop-color="#d9c6ff" stop-opacity=".6"/><stop offset="1" stop-color="#9fe3ff" stop-opacity=".4"/></linearGradient></defs>';
+   const w='<path d="M0 0 C -40 -90 -120 -80 -110 -20 C -105 10 -40 10 0 0Z" fill="url(#fy)" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/>'+
+     '<path d="M0 4 C -50 20 -80 70 -40 72 C -15 72 -5 30 0 4Z" fill="url(#fy)" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/>'+
+     '<path d="M0 0 Q -50 -40 -95 -35 M0 0 Q -60 -10 -100 -10 M0 4 Q -30 30 -45 60" stroke="#fff" stroke-opacity=".6" stroke-width="1.1" fill="none"/>'+
+     '<circle cx="-70" cy="-40" r="2.2" fill="#fff"/><circle cx="-92" cy="-20" r="1.6" fill="#fff"/><circle cx="-52" cy="-58" r="1.4" fill="#fff"/><circle cx="-40" cy="50" r="1.6" fill="#fff"/>';
+   WING=sv('-20 -120 160 200',fy+'<g transform="scale(-1.1,1.1)">'+w+'</g>');
+   const star=c=>sv('-12 -12 24 24','<path d="M0 -11 Q1.6 -1.6 11 0 Q1.6 1.6 0 11 Q-1.6 1.6 -11 0 Q-1.6 -1.6 0 -11Z" fill="'+c+'"/>');
+   PARTS=[star('#ffffff'),star('#e3d4ff'),star('#bfeaff'),star('#ffd9ec')];
+ }else if(WS==='d'||WS==='d0'){
+   const hearts=WS==='d';
+   const w='<path d="M0 2 C -18 -48 -66 -72 -108 -56 A 15 15 0 0 0 -100 -28 A 15 15 0 0 0 -84 -6 A 14 14 0 0 0 -62 10 A 13 13 0 0 0 -38 18 C -20 18 -8 12 0 2Z" fill="#fffdf8" stroke="#5a1424" stroke-width="3" stroke-linejoin="round"/>'+
+     '<path d="M-20 -14 Q -50 -34 -84 -40 M-16 -2 Q -38 -8 -62 -8" stroke="#5a1424" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+     (hearts?'<g transform="translate(-30 -34)">'+HEART+'</g>':'');
+   WING=sv('-20 -120 160 200','<g transform="scale(-1.2,1.2)">'+w+'</g>');
+   const puff=sv('-4 -14 64 28','<path d="M0 0 C 10 -12 44 -12 58 0 C 44 12 10 12 0 0Z" fill="#fffdf8" stroke="#5a1424" stroke-width="2.4"/><path d="M6 0 L 46 0" stroke="#5a1424" stroke-width="1.6" stroke-linecap="round"/>');
+   PARTS=hearts?[puff,puff,sv('-12 -12 24 24','<g transform="scale(1.4) translate(0 2)">'+HEART+'</g>')]:[puff];
+ }
+ if(WS)B.classList.add('w-'+WS);
  B.querySelectorAll('.wg').forEach(i=>i.src=WING);
  const W=Math.min(innerWidth*.62,300),H=W*388/600;B.style.width=W+'px';
  let st='fly',t0=performance.now(),last=t0,u=0,X=-W,Y=innerHeight+H,R=0,dx=0,dy=0,vx=0,vy=0,nextDart=t0+1800;
@@ -469,7 +494,7 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
  setTimeout(()=>{if(st==='fly')hint.classList.add('show')},1400);
  setTimeout(()=>{if(st==='fly')hint.textContent='Screen pe kahin bhi tap karo 😄👆'},9000);
  const spawn=(cls,html,x,y,css)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;d.style.left=x+'px';d.style.top=y+'px';if(css)d.style.cssText+=css;document.body.appendChild(d);return d};
- function feathers(x,y,n,spread){for(let i=0;i<n;i++){const L=30+Math.random()*34,d=spawn('fth','<img alt="" src="'+FEATHER+'">',x+(Math.random()-.5)*spread,y+(Math.random()-.5)*spread*.5,
+ function feathers(x,y,n,spread){for(let i=0;i<n;i++){const L=30+Math.random()*34,d=spawn('fth','<img alt="" src="'+PARTS[i%PARTS.length]+'">',x+(Math.random()-.5)*spread,y+(Math.random()-.5)*spread*.5,
    'width:'+L+'px;--x:'+((Math.random()-.5)*360)+'px;--y:'+(160+Math.random()*320)+'px;--r:'+((Math.random()-.5)*720)+'deg;--t:'+(2+Math.random()*1.5)+'s');setTimeout(()=>d.remove(),3800)}}
  async function slam(){st='slam';hint.classList.remove('show');
    const at=(x,y,r,s)=>'translate('+(x-W/2)+'px,'+(y-H/2)+'px) rotate('+r+'deg) scale('+s+')';
