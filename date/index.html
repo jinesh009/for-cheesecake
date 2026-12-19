@@ -193,14 +193,18 @@ button:disabled{opacity:.35;cursor:not-allowed}
 @keyframes jit{50%{transform:translateY(-4px);opacity:.55}}
 .reel.done{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold);animation:pop .45s var(--spring)}
 #rl{font-weight:600;color:var(--wine);min-height:1.5em;margin:0 0 14px}
+.flow{background:var(--tint);border:1px solid var(--goldl);border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.45;color:var(--ink);text-align:left;margin:-4px 0 14px;animation:in .6s var(--spring)}
+.flow[hidden]{display:none}
+.chf optgroup{font-style:normal;color:var(--wine)}
 .rrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 </style>
 <section class="scr" id="s4b">
   <div class="dots"><i></i><i class="on"></i><i></i><i></i></div>
   <h2 class="wt">Random for us 🎲</h2>
-  <p>Kismat ko decide karne do. Dice roll karo, jo aayega wahi plan. Sirf 3 chances, soch samajh ke 😌</p>
+  <p>Kismat ko decide karne do. Dice roll karo, jo aayega wahi plan, aur 9 baje tak Kalyan wapas, promise. Sirf 3 chances 😌</p>
   <button class="dice" id="dice" aria-label="Dice roll karo">🎲</button>
   <div class="reels" id="reels"></div>
+  <p class="flow" id="flow" hidden></p>
   <p id="rl" aria-live="polite">Dice pe tap karo!</p>
   <div class="rrow"><button class="ghost" id="roll">Roll karo 🎲</button><button id="n4b" disabled>Yeh final! 🔒</button></div>
   <button class="back" data-go="s4">← peeche</button>
@@ -454,36 +458,57 @@ $('#vibes').addEventListener('click',e=>{const b=e.target.closest('.v');if(!b)re
   $('#n4').disabled=!S.vibes.size});
 $('#n4').addEventListener('click',()=>go(S.vibes.has(RAND)?'s4b':'s5'));
 
-/* random-for-us dice */
-const R=[['📍','Kahan','where',['Marine Drive','Bandra Bandstand','Carter Road','Juhu Beach','Colaba & Gateway','Kala Ghoda','Worli Sea Face','Powai Lake','Hill Road, Bandra']],
- ['🎯','Kya karenge','what',['Arcade games','Bowling','Go-karting','Café hopping','Street food crawl','Pottery workshop','Board game café','Long walk + chai','Photo walk','Live music','Trampoline park','Escape room']],
- ['🍛','Lunch mein kya','eat',['Dal chawal 💛','South Indian','Italian','Continental','Chinese','Mexican','Lebanese']],
- ['🚕','Kaise jayenge','travel',['Local train','Kaali-peeli taxi','Auto rickshaw','Metro','Bike ride','BEST bus']]];
-$('#reels').innerHTML=R.map((r,i)=>'<div class="reel" id="r'+i+'"><em>'+r[0]+'</em><div><small>'+r[1]+'</small><b>?</b></div></div>').join('');
+/* random-for-us dice: every plan stays in one area, so each combo is doable and gets you to Kalyan by 9 */
+const Z=[
+ {area:'Andheri West',acts:['Neon paint party @ Neon Splash','Escape room @ Mystery Rooms'],lunch:['Beige café, Four Bungalows','Dal chawal 💛','Italian','Chinese','South Indian'],eve:[['Hot chocolate @ Chantilly, Bandra','7:30 pm'],['Sunset walk @ Joggers Park, Bandra','7:30 pm']],travel:['Local + Metro via Ghatkopar','Local train via Dadar'],flow:'Andheri mein masti aur lunch, shaam ko Bandra'},
+ {area:'Malad–Goregaon',acts:['Trampoline @ Bounce, Inorbit Malad','Arcade date @ Timezone, Oberoi Mall'],lunch:['Dal chawal 💛','Italian','Mexican','South Indian','Chinese'],eve:[['Sunset @ Gorai beach café','6:30 pm'],['Mithai & chaat @ Bombay Sweet Shop, Borivali','7:00 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm']],travel:['Local train via Dadar','Local + Metro via Ghatkopar'],flow:'Pehle jump ya games, phir lunch, shaam ko kuch meetha ya sunset'},
+ {area:'BKC',acts:['Second Nature art show @ NMACC','World of Christmas @ Jio World Drive (23–27 Dec, 2 pm se)'],lunch:['NMACC Arts Café','Dal chawal 💛','Italian','Continental','Lebanese'],eve:[['Christmas lights @ Jio World Drive (23–27 Dec)','7:45 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm']],travel:['Local till Kurla + auto','Local till Bandra + auto'],flow:'Art aur lights, sab paas-paas'},
+ {area:'Worli–Lower Parel',acts:['Cycling on Worli Promenade'],lunch:['Luna Et Sol, Lower Parel','Dal chawal 💛','Italian','Continental'],eve:[['Mithai & chaat @ Bombay Sweet Shop, Byculla','7:30 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm']],travel:['Local via Dadar + taxi','Local via Dadar + Metro'],flow:'Samundar ke saath cycling, fancy lunch, shaam ko meetha'},
+ {area:'Gorai–Uttan',acts:['Uttan Lighthouse (sirf 3–5:30 pm)'],lunch:['Beach café @ Gorai','Dal chawal 💛','South Indian'],eve:[['Samundar view from the lighthouse','5:30 pm']],travel:['Local till Bhayandar + bus/auto','Local till Borivali + auto'],flow:'Pehle Gorai mein lunch, 3 baje lighthouse'},
+ {area:'Vasai',acts:['Go-karting + rides @ ThrillVille'],lunch:['Dal chawal 💛','Chinese','South Indian'],eve:[['Ek aur round of rides 🎢','6:15 pm']],travel:['Local via Dadar','Vasai–Diva train'],flow:'Poora din ThrillVille'}];
+const ALL=Z.flatMap((z,zi)=>z.acts.map((a,ai)=>[zi,ai]));
+const RL=[['🎯','Plan kya hai'],['🍛','Lunch'],['🌇','Shaam ko'],['🚕','Kaise jayenge']];
+$('#reels').innerHTML=RL.map((r,i)=>'<div class="reel" id="r'+i+'"><em>'+r[0]+'</em><div><small>'+r[1]+'</small><b>?</b></div></div>').join('');
 let rolls=0,rolling=false;S.plan=null;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+const vals=p=>[p.act,p.lunch,p.eve,p.travel];
+function showFlow(p){$('#flow').hidden=false;$('#flow').textContent='📍 '+p.area+(p.flow?' · '+p.flow:'')+'. ⏰ '+p.leave+' tak wapas nikalna, taaki 9 baje tak Kalyan 🏁'}
+const venue=t=>((t.split('@')[1]||'').split('(')[0].split(',')[0].trim());
+function makePlan(zi,ai){const z=Z[zi],ok=z.eve.filter(x=>!venue(x[0])||venue(x[0])!==venue(z.acts[ai])),e=pick(ok.length?ok:z.eve);return{zi,area:z.area,flow:z.flow,act:z.acts[ai],lunch:pick(z.lunch),eve:e[0],leave:e[1],travel:pick(z.travel)}}
 function roll(){if(rolling||rolls>=3)return;rolling=true;rolls++;
   const d=$('#dice');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');
-  $('#roll').disabled=true;$('#n4b').disabled=true;$('#rl').textContent='Kismat soch rahi hai… 🤔';
-  const out={};
-  R.forEach((r,i)=>{const el=$('#r'+i),b=el.querySelector('b');el.classList.remove('done');el.classList.add('spin');
-    const t=setInterval(()=>{b.textContent=pick(r[3])},70);
-    setTimeout(()=>{clearInterval(t);out[r[2]]=pick(r[3]);b.textContent=out[r[2]];el.classList.remove('spin');el.classList.add('done');
-      if(i===R.length-1){S.plan=out;rolling=false;$('#n4b').disabled=false;$('#roll').disabled=rolls>=3;
-        $('#rl').textContent=rolls<3?(3-rolls)+(3-rolls>1?' chances':' chance')+' bache hain. Pasand aaya toh lock karo!':'Bas! Kismat ka faisla final 😌';if(out.eat.startsWith('Dal chawal'))$('#rl').textContent='Dal chawal aaya! Kismat ko bhi pata hai tumhara favourite 😍 '+(rolls<3?'Lock karein?':'');burst(18);if(rolls>=3)setTimeout(()=>{if($('#s4b').classList.contains('on')&&!S.cheated&&!S.noCheat)cheatPop(true,'Chances khatam? Thoda cheating karna ho toh… 😏')},800)}},900+i*380)});
+  $('#roll').disabled=true;$('#n4b').disabled=true;$('#flow').hidden=true;$('#rl').textContent='Kismat soch rahi hai… 🤔';
+  const [zi,ai]=pick(ALL),out=makePlan(zi,ai),z=Z[zi],pools=[Z.flatMap(x=>x.acts),z.lunch,z.eve.map(e=>e[0]),z.travel],v=vals(out);
+  RL.forEach((r,i)=>{const el=$('#r'+i),b=el.querySelector('b');el.classList.remove('done');el.classList.add('spin');
+    const t=setInterval(()=>{b.textContent=pick(pools[i])},70);
+    setTimeout(()=>{clearInterval(t);b.textContent=v[i];el.classList.remove('spin');el.classList.add('done');
+      if(i===RL.length-1){S.plan=out;rolling=false;showFlow(out);$('#n4b').disabled=false;$('#roll').disabled=rolls>=3;
+        $('#rl').textContent=rolls<3?(3-rolls)+(3-rolls>1?' chances':' chance')+' bache hain. Pasand aaya toh lock karo!':'Bas! Kismat ka faisla final 😌';
+        if(out.lunch.startsWith('Dal chawal'))$('#rl').textContent='Dal chawal aaya! Kismat ko bhi pata hai tumhara favourite 😍 '+(rolls<3?'Lock karein?':'');
+        burst(18);if(rolls>=3)setTimeout(()=>{if($('#s4b').classList.contains('on')&&!S.cheated&&!S.noCheat)cheatPop(true,'Chances khatam? Thoda cheating karna ho toh… 😏')},800)}},900+i*380)});
 }
 $('#dice').addEventListener('click',roll);$('#roll').addEventListener('click',roll);
 $('#n4b').addEventListener('click',()=>{if(!S.cheatAsked&&!S.cheated&&!S.noCheat){S.finalPending=true;cheatPop(true,'Pakka final? Ya thoda cheating karna hai… 😏');return}go('s5')});
-/* cheat mode: pick each wheel yourself */
+/* cheat mode: pick the plan first, the rest only offers places nearby */
 $('#chNo').addEventListener('click',()=>{S.noCheat=true;cheatPop(false);$('#rl').textContent='Imaandaar! Kismat ka faisla final 😌';if(S.finalPending)setTimeout(()=>go('s5'),700)});
-$('#chf').innerHTML=R.map((r,i)=>'<label for="cs'+i+'">'+r[0]+' '+r[1]+'</label><select id="cs'+i+'">'+r[3].map(o=>'<option>'+esc(o)+'</option>').join('')+'<option value="__other">Kuch aur… ✍️</option></select><input id="ci'+i+'" type="text" placeholder="Apni choice likho" autocomplete="off" hidden>').join('');
-R.forEach((r,i)=>$('#cs'+i).addEventListener('change',e=>{$('#ci'+i).hidden=e.target.value!=='__other';if(e.target.value==='__other')$('#ci'+i).focus()}));
-$('#chOpen').addEventListener('click',()=>{R.forEach((r,i)=>{const v=S.plan&&S.plan[r[2]];if(v&&r[3].includes(v))$('#cs'+i).value=v});$('#sheet').hidden=false});
+const OTHER='<option value="__other">Kuch aur… ✍️</option>';
+$('#chf').innerHTML=RL.map((r,i)=>'<label for="cs'+i+'">'+r[0]+' '+r[1]+'</label><select id="cs'+i+'"></select><input id="ci'+i+'" type="text" placeholder="Apni choice likho" autocomplete="off" hidden>').join('');
+$('#cs0').innerHTML=Z.map((z,zi)=>'<optgroup label="'+esc(z.area)+'">'+z.acts.map((a,ai)=>'<option value="'+zi+'|'+ai+'">'+esc(a)+'</option>').join('')+'</optgroup>').join('')+OTHER;
+let cz=0;
+function fillZone(zi){cz=zi;const z=Z[zi];[z.lunch,z.eve.map(e=>e[0]),z.travel].forEach((list,k)=>{const i=k+1;$('#cs'+i).innerHTML=list.map(o=>'<option>'+esc(o)+'</option>').join('')+OTHER;$('#ci'+i).hidden=true})}
+fillZone(0);
+RL.forEach((r,i)=>$('#cs'+i).addEventListener('change',e=>{const v=e.target.value;$('#ci'+i).hidden=v!=='__other';if(v==='__other')$('#ci'+i).focus();else if(i===0)fillZone(+v.split('|')[0])}));
+$('#chOpen').addEventListener('click',()=>{const p=S.plan;
+  if(p&&p.zi!=null){const ai=Z[p.zi].acts.indexOf(p.act);if(ai>=0)$('#cs0').value=p.zi+'|'+ai;fillZone(p.zi);
+    [p.lunch,p.eve,p.travel].forEach((v,k)=>{const sel=$('#cs'+(k+1));if([...sel.options].some(o=>o.value===v))sel.value=v})}
+  $('#sheet').hidden=false});
 $('#chX').addEventListener('click',()=>{$('#sheet').hidden=true});
-$('#chOk').addEventListener('click',()=>{const out={};
-  R.forEach((r,i)=>{const v=$('#cs'+i).value;out[r[2]]=v==='__other'?($('#ci'+i).value.trim()||'Surprise'):v;
-    const el=$('#r'+i);el.querySelector('b').textContent=out[r[2]];el.classList.remove('done');void el.offsetWidth;el.classList.add('done')});
-  S.plan=out;S.cheated=true;$('#sheet').hidden=true;cheatPop(false);$('#n4b').disabled=false;
+$('#chOk').addEventListener('click',()=>{const z=Z[cz],get=i=>{const v=$('#cs'+i).value;return v==='__other'?($('#ci'+i).value.trim()||'Surprise'):v};
+  const v0=$('#cs0').value,act=v0==='__other'?($('#ci0').value.trim()||'Surprise'):Z[+v0.split('|')[0]].acts[+v0.split('|')[1]];
+  const eve=get(2),m=z.eve.find(e=>e[0]===eve);
+  const out={zi:cz,area:z.area,flow:z.flow,act,lunch:get(1),eve,leave:m?m[1]:z.eve.map(e=>e[1]).sort()[0],travel:get(3)};
+  vals(out).forEach((t,i)=>{const el=$('#r'+i);el.querySelector('b').textContent=t;el.classList.remove('done');void el.offsetWidth;el.classList.add('done')});
+  showFlow(out);S.plan=out;S.cheated=true;$('#sheet').hidden=true;cheatPop(false);$('#n4b').disabled=false;
   $('#rl').textContent='Cheating detected 😏 Par chalo, maaf kiya!';burst(16);if(S.finalPending)setTimeout(()=>go('s5'),1400)});
 $('#b5').addEventListener('click',()=>go(S.vibes.has(RAND)?'s4b':'s4'));
 
@@ -503,7 +528,7 @@ $('#fls').innerHTML=[[58,72,'#9e1239','#6e0f2a'],[100,46,'#c21d4b','#7a1230'],[1
 let msg='';
 $('#n6').addEventListener('click',()=>{
   const dates=[...S.dates].sort().map(fmt).join(', '),vibes=[...S.vibes].join(' + '),note=$('#note').value.trim(),fit=$('#fit').value.trim()||'Surprise 😏';
-  const plan=S.vibes.has(RAND)&&S.plan?'📍 '+S.plan.where+' · 🎯 '+S.plan.what+' · 🍛 '+S.plan.eat+' · 🚕 '+S.plan.travel+(S.cheated?' · thodi cheating 😏':''):'';
+  const p=S.plan,plan=S.vibes.has(RAND)&&p?'📍 '+p.area+' · 🎯 '+p.act+' · 🍛 '+p.lunch+' · 🌇 '+p.eve+' · 🚕 '+p.travel+' · ⏰ '+p.leave+' tak nikalna'+(S.cheated?' · thodi cheating 😏':''):'';
   $('#tp').textContent=plan;$('#tp').hidden=$('#tpl').hidden=!plan;
   $('#tw').textContent=dates;$('#tv').textContent=vibes;$('#tt').textContent=fit;$('#te').textContent=S.ex+'%';
   msg='Hey 😄 Maine HAAN bol diya'+(S.tries===0?' (ek hi baar mein 😌)':'')+'!\n\n📅 Free: '+dates+'\n⏰ Time: '+TIME+'\n✨ Mood: '+vibes+(plan?'\n🎲 Random plan: '+plan:'')+'\n👗 Outfit: '+fit+'\n💗 Excitement: '+S.ex+'%'+(note?'\n📝 Farmaish: '+note:'')+'\n\nPhoolon ke liye thanks 💐 Milte hain!';
