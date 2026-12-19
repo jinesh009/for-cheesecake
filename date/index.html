@@ -358,13 +358,11 @@ textarea::placeholder{color:var(--soft)}
 <style>
 #bird{position:fixed;left:0;top:0;z-index:15;pointer-events:none;will-change:transform;transform:translate(-999px,-999px)}
 #bird svg{display:block;width:100%;height:auto;overflow:visible}
-#bird .w{transform-box:view-box;transform-origin:0 0;animation:flp .34s ease-in-out infinite alternate;transition:opacity .25s ease}
+#bird .w{transform-box:view-box;transform-origin:0 0;animation:flp .11s ease-in-out infinite alternate;transition:opacity .2s ease}
 #bird .w2{animation-delay:0s}
-@keyframes flp{from{transform:rotate(-24deg) scaleY(1.05)}to{transform:rotate(24deg) scaleY(.7)}}
+@keyframes flp{from{transform:rotate(-38deg) scaleY(1.05)}to{transform:rotate(26deg) scaleY(.55)}}
 #bird.plucked .w{opacity:0;animation-play-state:paused}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:14;pointer-events:none}
-#slap{position:fixed;left:0;top:0;z-index:17;font-size:min(30vw,140px);line-height:1;opacity:0;pointer-events:none}
-#pow{position:fixed;z-index:18;font:italic 800 clamp(34px,10vw,52px)/1 Jost,system-ui,sans-serif;color:#ffd76a;-webkit-text-stroke:2px #6e0f2a;text-shadow:0 4px 0 #6e0f2a;opacity:0;pointer-events:none;white-space:nowrap}
 .ring{position:fixed;width:220px;height:220px;margin:-110px 0 0 -110px;border:4px solid #ecd6a3;border-radius:50%;z-index:13;pointer-events:none;animation:ring .65s ease-out forwards}
 @keyframes ring{from{transform:scale(.1);opacity:1}to{transform:scale(1.5);opacity:0}}
 .fth{position:fixed;z-index:16;pointer-events:none;animation:fall var(--t) cubic-bezier(.2,.6,.4,1) forwards}
@@ -378,11 +376,11 @@ textarea::placeholder{color:var(--soft)}
 </style>
 <div id="bird" aria-hidden="true"><svg viewBox="-150 -66 540 300">
   <defs>
-    <linearGradient id="fA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e2c4"/></linearGradient>
-    <linearGradient id="fB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf3e2"/><stop offset="1" stop-color="#e0c99c"/></linearGradient>
+    <linearGradient id="fA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff1c2"/><stop offset=".55" stop-color="#e8c066"/><stop offset="1" stop-color="#b8862f"/></linearGradient>
+    <linearGradient id="fB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6dc95"/><stop offset="1" stop-color="#a87a28"/></linearGradient>
   </defs>
-  <g transform="translate(18 72) scale(-1 1)"><g class="w"></g></g>
-  <g transform="translate(222 72)"><g class="w"></g></g>
+  <g transform="translate(30 54) scale(-1 1)"><g class="w"></g></g>
+  <g transform="translate(210 54)"><g class="w"></g></g>
   <g><rect x="34" y="10" width="172" height="96" rx="6" fill="#fff"/><rect x="40" y="16" width="160" height="84" rx="3" fill="none" stroke="#c9a35a" stroke-width="1.2"/>
     <path d="M60 36h120M66 50h108M72 64h96" stroke="#ecd6a3" stroke-width="4" stroke-linecap="round"/></g>
   <rect x="12" y="44" width="216" height="114" rx="10" fill="#f6ead8"/>
@@ -393,8 +391,6 @@ textarea::placeholder{color:var(--soft)}
   <path transform="translate(111 107) scale(.75)" fill="#ecd6a3" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/>
 </svg></div>
 <div id="flash"></div>
-<div id="slap" aria-hidden="true">🖐️</div>
-<div id="pow" aria-hidden="true">PATAAK! 💥</div>
 <p id="hint" aria-live="polite">Ek udti chitthi aayi hai… pakdo isse! 👆</p>
 
 <style>
@@ -441,52 +437,56 @@ function words(el){if(calm)return;el.innerHTML=el.textContent.split(' ').map((w,
 function cheatPop(v,t){if(v){S.cheatAsked=true;if(t)$('#chT').textContent=t}$('#cheat').hidden=!v;document.body.classList.toggle('cheaton',!!v)}
 const go=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#cheat').hidden=!(id==='s4b'&&S.cheatAsked&&!S.cheated&&!S.noCheat);document.body.classList.toggle('cheaton',!$('#cheat').hidden);$('#sheet').hidden=true;const h=$('#'+id).querySelector('.wt');if(h)words(h);window.scrollTo(0,0)};
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-/* intro: the chitthi flies around like a bird; tap anywhere to swat it, then it lands and opens */
+/* intro: the chitthi darts around on fast golden wings in an uneven figure-8; tap anywhere and it slams onto the screen, then lands and opens */
 {const B=$('#bird'),env=$('#env'),hint=$('#hint'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const fp=(L,w)=>'M0 0 C'+(L*.25)+' '+(-w)+' '+(L*.78)+' '+(-w*.95)+' '+L+' 0 C'+(L*.78)+' '+(w*.7)+' '+(L*.25)+' '+(w*.85)+' 0 0Z';
- const fe=(a,L,w,f)=>'<g transform="rotate('+a+')"><path d="'+fp(L,w)+'" fill="'+f+'" stroke="#c9a35a" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 0 L'+(L*.9)+' 0" stroke="#d8bd86" stroke-width="1.3" stroke-linecap="round"/></g>';
+ const fe=(a,L,w,f)=>'<g transform="rotate('+a+')"><path d="'+fp(L,w)+'" fill="'+f+'" stroke="#8a6420" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 0 L'+(L*.88)+' 0" stroke="#7a571c" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/></g>';
  let wing='';
- [[28,74,13],[17,82,14],[6,90,15],[-5,98,15]].forEach(f=>wing+=fe(f[0],f[1],f[2],'url(#fB)'));
- [[-16,116,15],[-28,130,15],[-40,140,14],[-52,144,13],[-64,136,12]].forEach(f=>wing+=fe(f[0],f[1],f[2],'url(#fA)'));
- wing+='<path d="M-6 -12 C20 -36 62 -38 86 -16 C72 2 40 16 -6 18Z" fill="url(#fA)" stroke="#c9a35a" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 -6 C28 -20 52 -22 72 -12 M10 5 C30 -2 50 -4 68 -1" stroke="#e3cd9e" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+ [[-6,56,11],[-18,64,12]].forEach(f=>wing+=fe(f[0],f[1],f[2],'url(#fB)'));
+ [[-30,76,12],[-42,84,12],[-54,88,11],[-66,84,10],[-78,72,9]].forEach(f=>wing+=fe(f[0],f[1],f[2],'url(#fA)'));
+ wing+='<path d="M-6 -10 C14 -30 44 -34 62 -20 C52 -4 28 8 -6 12Z" fill="url(#fA)" stroke="#8a6420" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 -6 C22 -18 40 -20 54 -14" stroke="#7a571c" stroke-opacity=".5" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
  B.querySelectorAll('.w').forEach(g=>g.innerHTML=wing);
- const W=Math.min(innerWidth*.72,330),H=W*300/540;B.style.width=W+'px';
- let st='fly',t0=performance.now(),X=-W,Y=innerHeight+H,R=0;
- const P=t=>{const w=innerWidth,h=innerHeight,ax=Math.max(0,(w-W)/2),ay=Math.max(0,(h-H)/2-40);return[w/2+ax*.82*Math.sin(t*.00052)+ax*.15*Math.sin(t*.0014+1),h*.45+ay*.7*Math.sin(t*.00068+.6)+ay*.18*Math.cos(t*.0019)]};
- const fly=now=>{if(st!=='fly')return;const t=now-t0,p=P(t),q=P(t+60),e=Math.min(1,t/1800),k=1-(1-e)**3,sx=-W*.7,sy=innerHeight+H*.7;
-   X=sx+(p[0]-sx)*k;Y=sy+(p[1]-sy)*k;R=Math.max(-20,Math.min(20,(q[0]-p[0])*1.6))-(1-k)*30;
+ const W=Math.min(innerWidth*.4,210),H=W*300/540;B.style.width=W+'px';
+ let st='fly',t0=performance.now(),last=t0,u=0,X=-W,Y=innerHeight+H,R=0,dx=0,dy=0,vx=0,vy=0,nextDart=t0+1800;
+ const fly=now=>{if(st!=='fly')return;const t=now-t0,dt=Math.min(50,now-last);last=now;
+   const w=innerWidth,h=innerHeight,ax=Math.max(0,(w-W)/2-10),ay=Math.max(0,(h-H)/2-50);
+   u+=dt*(.0011+.0007*Math.sin(t*.0009)+.0004*Math.sin(t*.0023));                 // uneven speed along the loop
+   if(now>nextDart){vx=(Math.random()-.5)*.9;vy=(Math.random()-.5)*.9;nextDart=now+1100+Math.random()*1600} // sudden darts
+   dx+=vx*dt;dy+=vy*dt;vx*=.9;vy*=.9;dx*=.97;dy*=.97;
+   const jx=9*Math.sin(t*.011)+5*Math.sin(t*.023),jy=7*Math.cos(t*.013)+4*Math.sin(t*.029);  // flutter jitter
+   const tall=h>w*1.15,tx=w/2+(tall?ax*.85*Math.sin(2*u):ax*.8*Math.sin(u))+dx+jx,ty=h*.45+(tall?ay*.7*Math.sin(u):ay*.55*Math.sin(2*u))+dy+jy; // infinity loop: an 8 on phones, ∞ on wide screens
+   const e=Math.min(1,t/1600),k=1-(1-e)**3,sx=-W*.7,sy=h+H*.7,nx=sx+(tx-sx)*k,ny=sy+(ty-sy)*k;
+   const cx=Math.max(W/2,Math.min(w-W/2,nx)),cy=Math.max(H/2,Math.min(h-H/2,ny));if(cx!==nx){dx*=.6;vx=-vx*.5}if(cy!==ny){dy*=.6;vy=-vy*.5}
+   R=R*.85+(Math.max(-28,Math.min(28,(cx-X)*2.2))+4*Math.sin(t*.031))*.15;X=cx;Y=cy;
    B.style.transform='translate('+(X-W/2).toFixed(1)+'px,'+(Y-H/2).toFixed(1)+'px) rotate('+R.toFixed(1)+'deg)';requestAnimationFrame(fly)};
  requestAnimationFrame(fly);
  setTimeout(()=>{if(st==='fly')hint.classList.add('show')},1400);
  setTimeout(()=>{if(st==='fly')hint.textContent='Screen pe kahin bhi tap karo 😄👆'},9000);
  const spawn=(cls,html,x,y,css)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;d.style.left=x+'px';d.style.top=y+'px';if(css)d.style.cssText+=css;document.body.appendChild(d);return d};
- function feathers(x,y,n){for(let i=0;i<n;i++){const L=40+Math.random()*30,d=spawn('fth','<svg viewBox="-3 -12 '+(L+6)+' 24"><path d="'+fp(L,9)+'" fill="#fffaf2" stroke="#c9a35a" stroke-width="1.4"/><path d="M4 0 L'+(L*.9)+' 0" stroke="#d8bd86" stroke-width="1.2"/></svg>',x,y,
-   'width:'+(L*.75)+'px;--x:'+((Math.random()-.5)*340)+'px;--y:'+(120+Math.random()*260)+'px;--r:'+((Math.random()-.5)*720)+'deg;--t:'+(1.8+Math.random()*1.4)+'s');setTimeout(()=>d.remove(),3400)}}
- function swat(){st='slam';hint.classList.remove('show');
-   const base='translate('+(X-W/2)+'px,'+(Y-H/2)+'px) rotate('+R+'deg)',sl=$('#slap');sl.style.left=X+'px';sl.style.top=Y+'px';
-   sl.animate([{transform:'translate(-50%,-180%) scale(2.6) rotate(-28deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1}],{duration:190,easing:'cubic-bezier(.6,0,1,1)',fill:'forwards'}).finished.then(async()=>{
-     try{navigator.vibrate&&navigator.vibrate(70)}catch(e){}
-     $('#flash').animate([{opacity:.8},{opacity:0}],{duration:280});
-     $('.sky').animate([{transform:'translate(0,0)'},{transform:'translate(-8px,5px)'},{transform:'translate(7px,-6px)'},{transform:'translate(-5px,3px)'},{transform:'translate(0,0)'}],{duration:320});
-     B.animate([{transform:base+' scale(1.4,.5)'},{transform:base+' scale(.9,1.1)',offset:.55},{transform:base}],{duration:500,easing:'ease-out'});
-     B.classList.add('plucked');feathers(X,Y,18);spawn('ring','',X,Y);
-     const pw=$('#pow');pw.style.left=X+'px';pw.style.top=(Y-H*.55)+'px';
-     pw.animate([{transform:'translate(-50%,-50%) scale(.3) rotate(-12deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(-6deg)',opacity:1,offset:.35},{transform:'translate(-50%,-50%) scale(1) rotate(-6deg)',opacity:1,offset:.8},{transform:'translate(-50%,-80%) scale(1) rotate(-6deg)',opacity:0}],{duration:1300,fill:'forwards'});
-     await sleep(280);
-     sl.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-40%,-170%) scale(1.3) rotate(18deg)',opacity:0}],{duration:380,easing:'ease-in',fill:'forwards'});
-     ['⭐','✨','⭐'].forEach((c,i)=>{const d=spawn('dz',c,X,Y-H*.32,'animation-delay:'+(-i*.233)+'s');setTimeout(()=>d.remove(),1500)});
-     await sleep(1150);
-     const er=env.getBoundingClientRect(),s=er.width*540/(240*W),ex=er.left+er.width/2,ey=er.top+er.height*84/170;
-     await B.animate([{transform:base},{transform:'translate('+(ex-W/2)+'px,'+(ey-H/2)+'px) rotate(0deg) scale('+s+')'}],{duration:950,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished;
-     env.classList.remove('wait');B.style.visibility='hidden';
-     await sleep(220);env.classList.add('opened');burst(12);
-     await sleep(950);
-     const sc=$('#s0 .script'),h=$('#s0 .wt'),t1=sc.textContent,t2=h.textContent;sc.textContent='';h.textContent='';
-     document.body.classList.remove('intro');
-     await sleep(550);await type(sc,t1,60);await sleep(150);await type(h,t2,55);
-     $('#open').classList.remove('hold');$('#open').classList.add('jumpin')})}
+ function feathers(x,y,n,spread){for(let i=0;i<n;i++){const L=34+Math.random()*30,d=spawn('fth','<svg viewBox="-3 -12 '+(L+6)+' 24"><path d="'+fp(L,9)+'" fill="'+(i%3?'#e8c066':'#f6dc95')+'" stroke="#8a6420" stroke-width="1.4"/><path d="M4 0 L'+(L*.88)+' 0" stroke="#7a571c" stroke-opacity=".55" stroke-width="1.2"/></svg>',x+(Math.random()-.5)*spread,y+(Math.random()-.5)*spread*.5,
+   'width:'+(L*.8)+'px;--x:'+((Math.random()-.5)*360)+'px;--y:'+(160+Math.random()*320)+'px;--r:'+((Math.random()-.5)*720)+'deg;--t:'+(2+Math.random()*1.5)+'s');setTimeout(()=>d.remove(),3800)}}
+ async function slam(){st='slam';hint.classList.remove('show');
+   const at=(x,y,r,s)=>'translate('+(x-W/2)+'px,'+(y-H/2)+'px) rotate('+r+'deg) scale('+s+')';
+   const mx=innerWidth/2+(X-innerWidth/2)*.35,my=innerHeight*.42+(Y-innerHeight*.42)*.35,big=Math.min(innerWidth*.9/(W*.42),3.2);
+   await B.animate([{transform:at(X,Y,R,1)},{transform:at(X,Y,R*.6,.82),offset:.35},{transform:at(mx,my,-4,big)}],{duration:330,easing:'cubic-bezier(.7,0,.9,.6)',fill:'forwards'}).finished;
+   try{navigator.vibrate&&navigator.vibrate([60,30,40])}catch(e){}
+   $('#flash').animate([{opacity:.85},{opacity:0}],{duration:300});
+   $('.sky').animate([{transform:'translate(0,0)'},{transform:'translate(-10px,6px)'},{transform:'translate(9px,-7px)'},{transform:'translate(-6px,4px)'},{transform:'translate(0,0)'}],{duration:340});
+   B.classList.add('plucked');feathers(mx,my-H*big*.25,22,W*big*.8);spawn('ring','',mx,my);
+   await B.animate([{transform:at(mx,my,-4,big)+' scale(1.18,.78)'},{transform:at(mx,my,-4,big)+' scale(.97,1.04)',offset:.5},{transform:at(mx,my,-4,big)}],{duration:380,easing:'ease-out',fill:'forwards'}).finished;
+   await sleep(420);                                                               // stuck on the glass for a beat
+   await B.animate([{transform:at(mx,my,-4,big)},{transform:at(mx,my+60,6,big*.92)}],{duration:520,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}).finished; // peels off and slides
+   const er=env.getBoundingClientRect(),s=er.width*540/(240*W),ex=er.left+er.width/2,ey=er.top+er.height*84/170;
+   await B.animate([{transform:at(mx,my+60,6,big*.92)},{transform:at(ex,ey,0,s)}],{duration:850,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'}).finished;
+   env.classList.remove('wait');B.style.visibility='hidden';
+   await sleep(220);env.classList.add('opened');burst(12);
+   await sleep(950);
+   const sc=$('#s0 .script'),h=$('#s0 .wt'),t1=sc.textContent,t2=h.textContent;sc.textContent='';h.textContent='';
+   document.body.classList.remove('intro');
+   await sleep(550);await type(sc,t1,60);await sleep(150);await type(h,t2,55);
+   $('#open').classList.remove('hold');$('#open').classList.add('jumpin')}
  async function type(el,txt,ms){el.classList.add('typing');for(const ch of [...txt]){el.textContent+=ch;await sleep(ch===' '?ms*.5:ms)}el.classList.remove('typing')}
- addEventListener('pointerdown',()=>{if(st==='fly'&&performance.now()-t0>600)swat()},{passive:true});
+ addEventListener('pointerdown',()=>{if(st==='fly'&&performance.now()-t0>600)slam()},{passive:true});
 }
 
 function burst(n){if(calm)return;for(let i=0;i<n;i++){const h=document.createElement('span');h.className='fh';h.textContent=['♥','✦','♡','✦','💕'][i%5];h.style.color=i%2?'#c9a35a':'#e35b80';h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*26)+'px';h.style.setProperty('--x',(Math.random()*140-70)+'px');h.style.setProperty('--r',(Math.random()*120-60)+'deg');h.style.setProperty('--t',(2.4+Math.random()*2.2)+'s');h.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)}}
