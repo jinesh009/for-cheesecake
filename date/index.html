@@ -618,13 +618,16 @@ function roll(){if(rolling||rolls>=3)return;rolling=true;rolls++;
 }
 $('#dice').addEventListener('click',roll);$('#roll').addEventListener('click',roll);
 $('#n4b').addEventListener('click',()=>{if(!S.cheatAsked&&!S.cheated&&!S.noCheat){S.finalPending=true;cheatPop(true,'Pakka final? Ya thoda cheating karna hai… 😏');return}go('s5')});
-/* cheat mode: pick the plan first, the rest only offers places nearby */
+/* cheat mode: every option from every area; the chosen plan's area is listed first */
 $('#chNo').addEventListener('click',()=>{S.noCheat=true;cheatPop(false);$('#rl').textContent='Imaandaar! Kismat ka faisla final 😌';if(S.finalPending)setTimeout(()=>go('s5'),700)});
 const OTHER='<option value="__other">Kuch aur… ✍️</option>';
 $('#chf').innerHTML=RL.map((r,i)=>'<label for="cs'+i+'">'+r[0]+' '+r[1]+'</label><select id="cs'+i+'"></select><input id="ci'+i+'" type="text" placeholder="Apni choice likho" autocomplete="off" hidden>').join('');
 $('#cs0').innerHTML=Z.map((z,zi)=>'<optgroup label="'+esc(z.area)+'">'+z.acts.map((a,ai)=>'<option value="'+zi+'|'+ai+'">'+esc(a)+'</option>').join('')+'</optgroup>').join('')+OTHER;
 let cz=0;
-function fillZone(zi){cz=zi;const z=Z[zi];[z.lunch,z.eve.map(e=>e[0]),z.travel].forEach((list,k)=>{const i=k+1;$('#cs'+i).innerHTML=list.map(o=>'<option>'+esc(o)+'</option>').join('')+OTHER;$('#ci'+i).hidden=true})}
+const LISTS=[z=>z.lunch,z=>z.eve.map(e=>e[0]),z=>z.travel];
+function fillZone(zi){cz=zi;const order=[zi,...Z.map((_,i)=>i).filter(i=>i!==zi)];
+  LISTS.forEach((get,k)=>{const i=k+1,seen=new Set(),sel=$('#cs'+i);
+    sel.innerHTML=order.map(j=>{const opts=get(Z[j]).filter(o=>!seen.has(o)&&seen.add(o));return opts.length?'<optgroup label="'+esc(Z[j].area)+(j===zi?' ⭐':'')+'">'+opts.map(o=>'<option>'+esc(o)+'</option>').join('')+'</optgroup>':''}).join('')+OTHER;$('#ci'+i).hidden=true})}
 fillZone(0);
 RL.forEach((r,i)=>$('#cs'+i).addEventListener('change',e=>{const v=e.target.value;$('#ci'+i).hidden=v!=='__other';if(v==='__other')$('#ci'+i).focus();else if(i===0)fillZone(+v.split('|')[0])}));
 $('#chOpen').addEventListener('click',()=>{const p=S.plan;
@@ -634,7 +637,7 @@ $('#chOpen').addEventListener('click',()=>{const p=S.plan;
 $('#chX').addEventListener('click',()=>{$('#sheet').hidden=true});
 $('#chOk').addEventListener('click',()=>{const z=Z[cz],get=i=>{const v=$('#cs'+i).value;return v==='__other'?($('#ci'+i).value.trim()||'Surprise'):v};
   const v0=$('#cs0').value,act=v0==='__other'?($('#ci0').value.trim()||'Surprise'):Z[+v0.split('|')[0]].acts[+v0.split('|')[1]];
-  const eve=get(2),m=z.eve.find(e=>e[0]===eve);
+  const eve=get(2),m=z.eve.find(e=>e[0]===eve)||Z.flatMap(q=>q.eve).find(e=>e[0]===eve);
   const out={zi:cz,area:z.area,flow:z.flow,act,lunch:get(1),eve,leave:m?m[1]:z.eve.map(e=>e[1]).sort()[0],travel:get(3)};
   vals(out).forEach((t,i)=>{const el=$('#r'+i);el.querySelector('b').textContent=t;el.classList.remove('done');void el.offsetWidth;el.classList.add('done')});
   showFlow(out);S.plan=out;S.cheated=true;$('#sheet').hidden=true;cheatPop(false);$('#n4b').disabled=false;
