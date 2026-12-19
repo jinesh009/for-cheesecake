@@ -25,7 +25,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .ghost::after,.back::after,.d::after,.v::after,.sw::after,.calh button::after{display:none}
 .w{display:inline-block;animation:wd .7s var(--spring) both}
 @keyframes wd{from{opacity:0;transform:translateY(.45em) rotate(4deg)}}
-</style></head><body>
+</style></head><body class="intro">
 
 <style>
 .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -59,10 +59,24 @@ button:disabled{opacity:.35;cursor:not-allowed}
 #env.opened #seal{transform:scale(0) rotate(40deg);opacity:0}
 #env.opened #letter{transform:translateY(-36px)}
 #env.opened{animation:none}
+#env .wing{transform-box:fill-box;transform-origin:100% 75%;transition:opacity .55s ease,transform .7s var(--spring)}
+#env.flying .wing{animation:flap .2s ease-in-out infinite alternate}
+@keyframes flap{from{transform:rotate(20deg)}to{transform:rotate(-24deg)}}
+#env.landed .wing,#env:not(.flying):not(.wait) .wing{opacity:0;transform:scale(.2) rotate(35deg)}
+#env.flying .shd{opacity:0}
+.intro #env.wait{opacity:0}
+#s0>:not(#env){transition:opacity .7s ease,transform .7s var(--spring)}
+#s0 .script{transition-delay:.1s}#s0 h1{transition-delay:.3s}#s0 #open{transition-delay:.6s}
+.intro #s0>:not(#env){opacity:0;transform:translateY(16px);pointer-events:none}
+.card,.card::before{transition:background-color 1s ease,box-shadow 1s ease,opacity 1s ease}
+.intro .card{background-color:transparent;box-shadow:none}
+.intro .card::before{opacity:0}
 </style>
 <section class="scr on" id="s0">
-  <svg class="art bob" id="env" viewBox="0 0 240 170" aria-hidden="true">
-    <ellipse cx="120" cy="164" rx="96" ry="6" fill="#00000018"/>
+  <svg class="art wait" id="env" viewBox="0 0 240 170" aria-hidden="true">
+    <ellipse class="shd" cx="120" cy="164" rx="96" ry="6" fill="#00000018"/>
+    <g class="wing"><path d="M26 64 C12 36 -18 16 -62 14 C-66 14 -68 20 -64 24 C-70 26 -74 32 -68 38 C-74 42 -76 50 -68 54 C-72 60 -70 68 -62 70 C-62 78 -56 84 -48 82 C-30 90 -4 96 26 98 Z" fill="#fffaf2" stroke="#c9a35a" stroke-width="2" stroke-linejoin="round"/><path d="M18 74 C-8 60 -34 44 -62 26 M18 82 C-10 72 -38 60 -64 44 M18 90 C-8 84 -34 76 -60 62" stroke="#ead6ad" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+    <g transform="translate(240 0) scale(-1 1)"><g class="wing"><path d="M26 64 C12 36 -18 16 -62 14 C-66 14 -68 20 -64 24 C-70 26 -74 32 -68 38 C-74 42 -76 50 -68 54 C-72 60 -70 68 -62 70 C-62 78 -56 84 -48 82 C-30 90 -4 96 26 98 Z" fill="#fffaf2" stroke="#c9a35a" stroke-width="2" stroke-linejoin="round"/><path d="M18 74 C-8 60 -34 44 -62 26 M18 82 C-10 72 -38 60 -64 44 M18 90 C-8 84 -34 76 -60 62" stroke="#ead6ad" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>
     <g id="letter"><rect x="34" y="10" width="172" height="96" rx="6" fill="#fff"/>
     <rect x="40" y="16" width="160" height="84" rx="3" fill="none" stroke="#c9a35a" stroke-width="1.2"/>
     <path d="M60 36h120M66 50h108M72 64h96" stroke="#ecd6a3" stroke-width="4" stroke-linecap="round"/></g>
@@ -388,7 +402,17 @@ function words(el){if(calm)return;el.innerHTML=el.textContent.split(' ').map((w,
 function cheatPop(v,t){if(v){S.cheatAsked=true;if(t)$('#chT').textContent=t}$('#cheat').hidden=!v;document.body.classList.toggle('cheaton',!!v)}
 const go=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#cheat').hidden=!(id==='s4b'&&S.cheatAsked&&!S.cheated&&!S.noCheat);document.body.classList.toggle('cheaton',!$('#cheat').hidden);$('#sheet').hidden=true;const h=$('#'+id).querySelector('.wt');if(h)words(h);window.scrollTo(0,0)};
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-words($('#s0 .wt'));
+/* intro: winged letter flies in from the corner, lands, wings fold away, then the card appears */
+{const env=$('#env'),done=()=>{env.classList.remove('flying','wait');document.body.classList.remove('intro');words($('#s0 .wt'));env.classList.add('bob')};
+ if(!env.animate)done();
+ else setTimeout(()=>{const r=env.getBoundingClientRect(),dx=-(r.left+r.width*1.15),dy=innerHeight-r.top+r.height*.3;
+  env.classList.remove('wait');env.classList.add('flying');
+  const a=env.animate([{transform:'translate('+dx+'px,'+dy+'px) rotate(-30deg) scale(.5)',opacity:0},{opacity:1,offset:.1},
+    {transform:'translate('+(dx*.5)+'px,'+(-r.top*.4)+'px) rotate(14deg) scale(.78)',offset:.5},
+    {transform:'translate('+(dx*.1)+'px,-26px) rotate(-7deg) scale(.95)',offset:.8},
+    {transform:'translate(0px,0px) rotate(0deg) scale(1)',opacity:1}],{duration:2600,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
+  a.onfinish=()=>{env.classList.remove('flying');env.classList.add('landed');burst(10);
+    setTimeout(()=>{a.cancel();env.classList.remove('landed');done()},500)}},450)}
 
 function burst(n){if(calm)return;for(let i=0;i<n;i++){const h=document.createElement('span');h.className='fh';h.textContent=['♥','✦','♡','✦','💕'][i%5];h.style.color=i%2?'#c9a35a':'#e35b80';h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*26)+'px';h.style.setProperty('--x',(Math.random()*140-70)+'px');h.style.setProperty('--r',(Math.random()*120-60)+'deg');h.style.setProperty('--t',(2.4+Math.random()*2.2)+'s');h.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)}}
 function petals(n){if(calm)return;for(let i=0;i<n;i++){const p=document.createElement('span');p.className='pt';p.textContent=['🌹','🌸','✦','🌹','💮'][i%5];p.style.color='#c9a35a';p.style.left=Math.random()*100+'vw';p.style.fontSize=(14+Math.random()*16)+'px';p.style.setProperty('--x',(Math.random()*160-80)+'px');p.style.setProperty('--r',(Math.random()*540-270)+'deg');p.style.setProperty('--t',(4+Math.random()*3)+'s');p.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),11000)}}
@@ -461,8 +485,8 @@ $('#n4').addEventListener('click',()=>go(S.vibes.has(RAND)?'s4b':'s5'));
 /* random-for-us dice: every plan stays in one area, so each combo is doable and gets you to Kalyan by 9 */
 const Z=[
  {area:'Andheri West',acts:['Neon paint party @ Neon Splash','Escape room @ Mystery Rooms'],lunch:['Beige café, Four Bungalows','Dal chawal 💛','Italian','Chinese','South Indian'],eve:[['Hot chocolate @ Chantilly, Bandra','7:30 pm'],['Sunset walk @ Joggers Park, Bandra','7:30 pm']],travel:['Local + Metro via Ghatkopar','Local train via Dadar'],flow:'Andheri mein masti aur lunch, shaam ko Bandra'},
- {area:'Malad–Goregaon',acts:['Trampoline @ Bounce, Inorbit Malad','Arcade date @ Timezone, Oberoi Mall'],lunch:['Dal chawal 💛','Italian','Mexican','South Indian','Chinese'],eve:[['Sunset @ Gorai beach café','6:30 pm'],['Mithai & chaat @ Bombay Sweet Shop, Borivali','7:00 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm']],travel:['Local train via Dadar','Local + Metro via Ghatkopar'],flow:'Pehle jump ya games, phir lunch, shaam ko kuch meetha ya sunset'},
- {area:'BKC',acts:['Second Nature art show @ NMACC','World of Christmas @ Jio World Drive (23–27 Dec, 2 pm se)'],lunch:['NMACC Arts Café','Dal chawal 💛','Italian','Continental','Lebanese'],eve:[['Christmas lights @ Jio World Drive (23–27 Dec)','7:45 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm']],travel:['Local till Kurla + auto','Local till Bandra + auto'],flow:'Art aur lights, sab paas-paas'},
+ {area:'Malad–Goregaon',acts:['Trampoline @ Bounce, Inorbit Malad','Arcade date @ Timezone, Oberoi Mall'],lunch:['Dal chawal 💛','Italian','Mexican','South Indian','Chinese'],eve:[['Sunset @ Gorai beach café','6:30 pm'],['Japanese cheesecake @ Harajuku Bakehouse, Borivali East','7:00 pm'],['Mithai & chaat @ Bombay Sweet Shop, Borivali','7:00 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm']],travel:['Local train via Dadar','Local + Metro via Ghatkopar'],flow:'Pehle jump ya games, phir lunch, shaam ko kuch meetha ya sunset'},
+ {area:'BKC',acts:['Second Nature art show @ NMACC','World of Christmas @ Jio World Drive (23–27 Dec, 2 pm se)'],lunch:['NMACC Arts Café','Dal chawal 💛','Italian','Continental','Lebanese'],eve:[['Christmas lights @ Jio World Drive (23–27 Dec)','7:45 pm'],['Japanese cheesecake @ Harajuku Bakehouse, Jio World Drive','7:45 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm']],travel:['Local till Kurla + auto','Local till Bandra + auto'],flow:'Art aur lights, sab paas-paas'},
  {area:'Worli–Lower Parel',acts:['Cycling on Worli Promenade'],lunch:['Luna Et Sol, Lower Parel','Dal chawal 💛','Italian','Continental'],eve:[['Mithai & chaat @ Bombay Sweet Shop, Byculla','7:30 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm']],travel:['Local via Dadar + taxi','Local via Dadar + Metro'],flow:'Samundar ke saath cycling, fancy lunch, shaam ko meetha'},
  {area:'Gorai–Uttan',acts:['Uttan Lighthouse (sirf 3–5:30 pm)'],lunch:['Beach café @ Gorai','Dal chawal 💛','South Indian'],eve:[['Samundar view from the lighthouse','5:30 pm']],travel:['Local till Bhayandar + bus/auto','Local till Borivali + auto'],flow:'Pehle Gorai mein lunch, 3 baje lighthouse'},
  {area:'Vasai',acts:['Go-karting + rides @ ThrillVille'],lunch:['Dal chawal 💛','Chinese','South Indian'],eve:[['Ek aur round of rides 🎢','6:15 pm']],travel:['Local via Dadar','Vasai–Diva train'],flow:'Poora din ThrillVille'}];
