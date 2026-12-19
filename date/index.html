@@ -59,24 +59,21 @@ button:disabled{opacity:.35;cursor:not-allowed}
 #env.opened #seal{transform:scale(0) rotate(40deg);opacity:0}
 #env.opened #letter{transform:translateY(-36px)}
 #env.opened{animation:none}
-#env .wing{transform-box:fill-box;transform-origin:100% 75%;transition:opacity .55s ease,transform .7s var(--spring)}
-#env.flying .wing{animation:flap .2s ease-in-out infinite alternate}
-@keyframes flap{from{transform:rotate(20deg)}to{transform:rotate(-24deg)}}
-#env.landed .wing,#env:not(.flying):not(.wait) .wing{opacity:0;transform:scale(.2) rotate(35deg)}
-#env.flying .shd{opacity:0}
 .intro #env.wait{opacity:0}
 #s0>:not(#env){transition:opacity .7s ease,transform .7s var(--spring)}
-#s0 .script{transition-delay:.1s}#s0 h1{transition-delay:.3s}#s0 #open{transition-delay:.6s}
 .intro #s0>:not(#env){opacity:0;transform:translateY(16px);pointer-events:none}
 .card,.card::before{transition:background-color 1s ease,box-shadow 1s ease,opacity 1s ease}
 .intro .card{background-color:transparent;box-shadow:none}
 .intro .card::before{opacity:0}
+.typing::after{content:"";display:inline-block;width:2px;height:.9em;margin-left:3px;vertical-align:-.08em;background:currentColor;animation:caret .7s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+#open.hold{opacity:0!important;pointer-events:none}
+#open.jumpin{animation:jumpin .8s var(--spring) both}
+@keyframes jumpin{0%{opacity:0;transform:translateY(34px) scale(.5)}60%{opacity:1;transform:translateY(-10px) scale(1.08)}100%{opacity:1;transform:none}}
 </style>
 <section class="scr on" id="s0">
   <svg class="art wait" id="env" viewBox="0 0 240 170" aria-hidden="true">
     <ellipse class="shd" cx="120" cy="164" rx="96" ry="6" fill="#00000018"/>
-    <g class="wing"><path d="M26 64 C12 36 -18 16 -62 14 C-66 14 -68 20 -64 24 C-70 26 -74 32 -68 38 C-74 42 -76 50 -68 54 C-72 60 -70 68 -62 70 C-62 78 -56 84 -48 82 C-30 90 -4 96 26 98 Z" fill="#fffaf2" stroke="#c9a35a" stroke-width="2" stroke-linejoin="round"/><path d="M18 74 C-8 60 -34 44 -62 26 M18 82 C-10 72 -38 60 -64 44 M18 90 C-8 84 -34 76 -60 62" stroke="#ead6ad" stroke-width="2" fill="none" stroke-linecap="round"/></g>
-    <g transform="translate(240 0) scale(-1 1)"><g class="wing"><path d="M26 64 C12 36 -18 16 -62 14 C-66 14 -68 20 -64 24 C-70 26 -74 32 -68 38 C-74 42 -76 50 -68 54 C-72 60 -70 68 -62 70 C-62 78 -56 84 -48 82 C-30 90 -4 96 26 98 Z" fill="#fffaf2" stroke="#c9a35a" stroke-width="2" stroke-linejoin="round"/><path d="M18 74 C-8 60 -34 44 -62 26 M18 82 C-10 72 -38 60 -64 44 M18 90 C-8 84 -34 76 -60 62" stroke="#ead6ad" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>
     <g id="letter"><rect x="34" y="10" width="172" height="96" rx="6" fill="#fff"/>
     <rect x="40" y="16" width="160" height="84" rx="3" fill="none" stroke="#c9a35a" stroke-width="1.2"/>
     <path d="M60 36h120M66 50h108M72 64h96" stroke="#ecd6a3" stroke-width="4" stroke-linecap="round"/></g>
@@ -89,7 +86,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   </svg>
   <p class="script" style="margin:0">for cheesecake</p>
   <h1 class="wt">Tumhare liye ek chitthi aayi hai</h1>
-  <button id="open" style="margin-top:4px">Kholo 💌</button>
+  <button id="open" class="hold" style="margin-top:4px">Padho 💌</button>
 </section>
 
 <!-- 1 · The question -->
@@ -359,6 +356,48 @@ textarea::placeholder{color:var(--soft)}
 </main>
 
 <style>
+#bird{position:fixed;left:0;top:0;z-index:15;pointer-events:none;will-change:transform;transform:translate(-999px,-999px)}
+#bird svg{display:block;width:100%;height:auto;overflow:visible}
+#bird .w{transform-box:view-box;transform-origin:0 0;animation:flp .34s ease-in-out infinite alternate;transition:opacity .25s ease}
+#bird .w2{animation-delay:0s}
+@keyframes flp{from{transform:rotate(-24deg) scaleY(1.05)}to{transform:rotate(24deg) scaleY(.7)}}
+#bird.plucked .w{opacity:0;animation-play-state:paused}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:14;pointer-events:none}
+#slap{position:fixed;left:0;top:0;z-index:17;font-size:min(30vw,140px);line-height:1;opacity:0;pointer-events:none}
+#pow{position:fixed;z-index:18;font:italic 800 clamp(34px,10vw,52px)/1 Jost,system-ui,sans-serif;color:#ffd76a;-webkit-text-stroke:2px #6e0f2a;text-shadow:0 4px 0 #6e0f2a;opacity:0;pointer-events:none;white-space:nowrap}
+.ring{position:fixed;width:220px;height:220px;margin:-110px 0 0 -110px;border:4px solid #ecd6a3;border-radius:50%;z-index:13;pointer-events:none;animation:ring .65s ease-out forwards}
+@keyframes ring{from{transform:scale(.1);opacity:1}to{transform:scale(1.5);opacity:0}}
+.fth{position:fixed;z-index:16;pointer-events:none;animation:fall var(--t) cubic-bezier(.2,.6,.4,1) forwards}
+.fth svg{display:block;width:100%;height:auto}
+@keyframes fall{0%{transform:translate(-50%,-50%) rotate(0deg)}25%{transform:translate(calc(-50% + var(--x)*.6),calc(-50% - 70px)) rotate(calc(var(--r)*.3))}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}
+.dz{position:fixed;z-index:16;pointer-events:none;font-size:20px;line-height:1;animation:orb .7s linear 2 both}
+@keyframes orb{from{transform:translate(-50%,-50%) rotate(0deg) translateX(46px) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg) translateX(46px) rotate(-360deg)}}
+#hint{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:18;background:#fffaf2;color:var(--wine);border:1px solid var(--gold);border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px;box-shadow:0 12px 30px -10px #000c;opacity:0;transition:opacity .6s;white-space:nowrap;pointer-events:none}
+#hint.show{opacity:1;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
+</style>
+<div id="bird" aria-hidden="true"><svg viewBox="-150 -66 540 300">
+  <defs>
+    <linearGradient id="fA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e2c4"/></linearGradient>
+    <linearGradient id="fB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf3e2"/><stop offset="1" stop-color="#e0c99c"/></linearGradient>
+  </defs>
+  <g transform="translate(18 72) scale(-1 1)"><g class="w"></g></g>
+  <g transform="translate(222 72)"><g class="w"></g></g>
+  <g><rect x="34" y="10" width="172" height="96" rx="6" fill="#fff"/><rect x="40" y="16" width="160" height="84" rx="3" fill="none" stroke="#c9a35a" stroke-width="1.2"/>
+    <path d="M60 36h120M66 50h108M72 64h96" stroke="#ecd6a3" stroke-width="4" stroke-linecap="round"/></g>
+  <rect x="12" y="44" width="216" height="114" rx="10" fill="#f6ead8"/>
+  <path d="M12 154 L104 96 M228 154 L136 96" stroke="#e2cfae" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M14 50 Q120 132 226 50 L226 56 Q120 140 14 56Z" fill="#e8d6b8"/>
+  <path d="M14 48 L120 120 L226 48Z" fill="#efe0c6" stroke="#c9a35a" stroke-width="1"/>
+  <circle cx="120" cy="116" r="19" fill="#7a1230"/><circle cx="120" cy="116" r="15" fill="none" stroke="#c9a35a" stroke-width="1.5" stroke-dasharray="2 2"/>
+  <path transform="translate(111 107) scale(.75)" fill="#ecd6a3" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/>
+</svg></div>
+<div id="flash"></div>
+<div id="slap" aria-hidden="true">🖐️</div>
+<div id="pow" aria-hidden="true">PATAAK! 💥</div>
+<p id="hint" aria-live="polite">Ek udti chitthi aayi hai… pakdo isse! 👆</p>
+
+<style>
 #cheat{position:fixed;right:12px;bottom:18px;z-index:20;width:min(270px,calc(100vw - 24px));background:var(--card);border:1.5px solid var(--gold);border-radius:20px;padding:14px 16px;box-shadow:0 18px 40px -12px #000a;text-align:left;animation:slidein .7s var(--spring)}
 @keyframes slidein{from{transform:translateX(130%) rotate(8deg)}}
 #cheat p{margin:0 0 10px;color:var(--wine);font-weight:600;line-height:1.35}
@@ -402,22 +441,58 @@ function words(el){if(calm)return;el.innerHTML=el.textContent.split(' ').map((w,
 function cheatPop(v,t){if(v){S.cheatAsked=true;if(t)$('#chT').textContent=t}$('#cheat').hidden=!v;document.body.classList.toggle('cheaton',!!v)}
 const go=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#cheat').hidden=!(id==='s4b'&&S.cheatAsked&&!S.cheated&&!S.noCheat);document.body.classList.toggle('cheaton',!$('#cheat').hidden);$('#sheet').hidden=true;const h=$('#'+id).querySelector('.wt');if(h)words(h);window.scrollTo(0,0)};
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-/* intro: winged letter flies in from the corner, lands, wings fold away, then the card appears */
-{const env=$('#env'),done=()=>{env.classList.remove('flying','wait');document.body.classList.remove('intro');words($('#s0 .wt'));env.classList.add('bob')};
- if(!env.animate)done();
- else setTimeout(()=>{const r=env.getBoundingClientRect(),dx=-(r.left+r.width*1.15),dy=innerHeight-r.top+r.height*.3;
-  env.classList.remove('wait');env.classList.add('flying');
-  const a=env.animate([{transform:'translate('+dx+'px,'+dy+'px) rotate(-30deg) scale(.5)',opacity:0},{opacity:1,offset:.1},
-    {transform:'translate('+(dx*.5)+'px,'+(-r.top*.4)+'px) rotate(14deg) scale(.78)',offset:.5},
-    {transform:'translate('+(dx*.1)+'px,-26px) rotate(-7deg) scale(.95)',offset:.8},
-    {transform:'translate(0px,0px) rotate(0deg) scale(1)',opacity:1}],{duration:2600,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
-  a.onfinish=()=>{env.classList.remove('flying');env.classList.add('landed');burst(10);
-    setTimeout(()=>{a.cancel();env.classList.remove('landed');done()},500)}},450)}
+/* intro: the chitthi flies around like a bird; tap anywhere to swat it, then it lands and opens */
+{const B=$('#bird'),env=$('#env'),hint=$('#hint'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const fp=(L,w)=>'M0 0 C'+(L*.25)+' '+(-w)+' '+(L*.78)+' '+(-w*.95)+' '+L+' 0 C'+(L*.78)+' '+(w*.7)+' '+(L*.25)+' '+(w*.85)+' 0 0Z';
+ const fe=(a,L,w,f)=>'<g transform="rotate('+a+')"><path d="'+fp(L,w)+'" fill="'+f+'" stroke="#c9a35a" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 0 L'+(L*.9)+' 0" stroke="#d8bd86" stroke-width="1.3" stroke-linecap="round"/></g>';
+ let wing='';
+ [[28,74,13],[17,82,14],[6,90,15],[-5,98,15]].forEach(f=>wing+=fe(f[0],f[1],f[2],'url(#fB)'));
+ [[-16,116,15],[-28,130,15],[-40,140,14],[-52,144,13],[-64,136,12]].forEach(f=>wing+=fe(f[0],f[1],f[2],'url(#fA)'));
+ wing+='<path d="M-6 -12 C20 -36 62 -38 86 -16 C72 2 40 16 -6 18Z" fill="url(#fA)" stroke="#c9a35a" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 -6 C28 -20 52 -22 72 -12 M10 5 C30 -2 50 -4 68 -1" stroke="#e3cd9e" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+ B.querySelectorAll('.w').forEach(g=>g.innerHTML=wing);
+ const W=Math.min(innerWidth*.72,330),H=W*300/540;B.style.width=W+'px';
+ let st='fly',t0=performance.now(),X=-W,Y=innerHeight+H,R=0;
+ const P=t=>{const w=innerWidth,h=innerHeight,ax=Math.max(0,(w-W)/2),ay=Math.max(0,(h-H)/2-40);return[w/2+ax*.82*Math.sin(t*.00052)+ax*.15*Math.sin(t*.0014+1),h*.45+ay*.7*Math.sin(t*.00068+.6)+ay*.18*Math.cos(t*.0019)]};
+ const fly=now=>{if(st!=='fly')return;const t=now-t0,p=P(t),q=P(t+60),e=Math.min(1,t/1800),k=1-(1-e)**3,sx=-W*.7,sy=innerHeight+H*.7;
+   X=sx+(p[0]-sx)*k;Y=sy+(p[1]-sy)*k;R=Math.max(-20,Math.min(20,(q[0]-p[0])*1.6))-(1-k)*30;
+   B.style.transform='translate('+(X-W/2).toFixed(1)+'px,'+(Y-H/2).toFixed(1)+'px) rotate('+R.toFixed(1)+'deg)';requestAnimationFrame(fly)};
+ requestAnimationFrame(fly);
+ setTimeout(()=>{if(st==='fly')hint.classList.add('show')},1400);
+ setTimeout(()=>{if(st==='fly')hint.textContent='Screen pe kahin bhi tap karo 😄👆'},9000);
+ const spawn=(cls,html,x,y,css)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;d.style.left=x+'px';d.style.top=y+'px';if(css)d.style.cssText+=css;document.body.appendChild(d);return d};
+ function feathers(x,y,n){for(let i=0;i<n;i++){const L=40+Math.random()*30,d=spawn('fth','<svg viewBox="-3 -12 '+(L+6)+' 24"><path d="'+fp(L,9)+'" fill="#fffaf2" stroke="#c9a35a" stroke-width="1.4"/><path d="M4 0 L'+(L*.9)+' 0" stroke="#d8bd86" stroke-width="1.2"/></svg>',x,y,
+   'width:'+(L*.75)+'px;--x:'+((Math.random()-.5)*340)+'px;--y:'+(120+Math.random()*260)+'px;--r:'+((Math.random()-.5)*720)+'deg;--t:'+(1.8+Math.random()*1.4)+'s');setTimeout(()=>d.remove(),3400)}}
+ function swat(){st='slam';hint.classList.remove('show');
+   const base='translate('+(X-W/2)+'px,'+(Y-H/2)+'px) rotate('+R+'deg)',sl=$('#slap');sl.style.left=X+'px';sl.style.top=Y+'px';
+   sl.animate([{transform:'translate(-50%,-180%) scale(2.6) rotate(-28deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1}],{duration:190,easing:'cubic-bezier(.6,0,1,1)',fill:'forwards'}).finished.then(async()=>{
+     try{navigator.vibrate&&navigator.vibrate(70)}catch(e){}
+     $('#flash').animate([{opacity:.8},{opacity:0}],{duration:280});
+     $('.sky').animate([{transform:'translate(0,0)'},{transform:'translate(-8px,5px)'},{transform:'translate(7px,-6px)'},{transform:'translate(-5px,3px)'},{transform:'translate(0,0)'}],{duration:320});
+     B.animate([{transform:base+' scale(1.4,.5)'},{transform:base+' scale(.9,1.1)',offset:.55},{transform:base}],{duration:500,easing:'ease-out'});
+     B.classList.add('plucked');feathers(X,Y,18);spawn('ring','',X,Y);
+     const pw=$('#pow');pw.style.left=X+'px';pw.style.top=(Y-H*.55)+'px';
+     pw.animate([{transform:'translate(-50%,-50%) scale(.3) rotate(-12deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(-6deg)',opacity:1,offset:.35},{transform:'translate(-50%,-50%) scale(1) rotate(-6deg)',opacity:1,offset:.8},{transform:'translate(-50%,-80%) scale(1) rotate(-6deg)',opacity:0}],{duration:1300,fill:'forwards'});
+     await sleep(280);
+     sl.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-40%,-170%) scale(1.3) rotate(18deg)',opacity:0}],{duration:380,easing:'ease-in',fill:'forwards'});
+     ['⭐','✨','⭐'].forEach((c,i)=>{const d=spawn('dz',c,X,Y-H*.32,'animation-delay:'+(-i*.233)+'s');setTimeout(()=>d.remove(),1500)});
+     await sleep(1150);
+     const er=env.getBoundingClientRect(),s=er.width*540/(240*W),ex=er.left+er.width/2,ey=er.top+er.height*84/170;
+     await B.animate([{transform:base},{transform:'translate('+(ex-W/2)+'px,'+(ey-H/2)+'px) rotate(0deg) scale('+s+')'}],{duration:950,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished;
+     env.classList.remove('wait');B.style.visibility='hidden';
+     await sleep(220);env.classList.add('opened');burst(12);
+     await sleep(950);
+     const sc=$('#s0 .script'),h=$('#s0 .wt'),t1=sc.textContent,t2=h.textContent;sc.textContent='';h.textContent='';
+     document.body.classList.remove('intro');
+     await sleep(550);await type(sc,t1,60);await sleep(150);await type(h,t2,55);
+     $('#open').classList.remove('hold');$('#open').classList.add('jumpin')})}
+ async function type(el,txt,ms){el.classList.add('typing');for(const ch of [...txt]){el.textContent+=ch;await sleep(ch===' '?ms*.5:ms)}el.classList.remove('typing')}
+ addEventListener('pointerdown',()=>{if(st==='fly'&&performance.now()-t0>600)swat()},{passive:true});
+}
 
 function burst(n){if(calm)return;for(let i=0;i<n;i++){const h=document.createElement('span');h.className='fh';h.textContent=['♥','✦','♡','✦','💕'][i%5];h.style.color=i%2?'#c9a35a':'#e35b80';h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*26)+'px';h.style.setProperty('--x',(Math.random()*140-70)+'px');h.style.setProperty('--r',(Math.random()*120-60)+'deg');h.style.setProperty('--t',(2.4+Math.random()*2.2)+'s');h.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)}}
 function petals(n){if(calm)return;for(let i=0;i<n;i++){const p=document.createElement('span');p.className='pt';p.textContent=['🌹','🌸','✦','🌹','💮'][i%5];p.style.color='#c9a35a';p.style.left=Math.random()*100+'vw';p.style.fontSize=(14+Math.random()*16)+'px';p.style.setProperty('--x',(Math.random()*160-80)+'px');p.style.setProperty('--r',(Math.random()*540-270)+'deg');p.style.setProperty('--t',(4+Math.random()*3)+'s');p.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),11000)}}
 
-$('#open').addEventListener('click',()=>{$('#env').classList.add('opened');$('#open').disabled=true;setTimeout(()=>{go('s1');burst(14)},calm?0:1100)});
+$('#open').addEventListener('click',()=>{$('#env').classList.add('opened');$('#open').disabled=true;setTimeout(()=>{go('s1');burst(14)},350)});
 
 /* the runaway Nahi button */
 const no=$('#no'),yes=$('#yes'),ask=$('.ask');
@@ -484,10 +559,10 @@ $('#n4').addEventListener('click',()=>go(S.vibes.has(RAND)?'s4b':'s5'));
 
 /* random-for-us dice: every plan stays in one area, so each combo is doable and gets you to Kalyan by 9 */
 const Z=[
- {area:'Andheri West',acts:['Neon paint party @ Neon Splash','Escape room @ Mystery Rooms'],lunch:['Beige café, Four Bungalows','Dal chawal 💛','Italian','Chinese','South Indian'],eve:[['Hot chocolate @ Chantilly, Bandra','7:30 pm'],['Sunset walk @ Joggers Park, Bandra','7:30 pm']],travel:['Local + Metro via Ghatkopar','Local train via Dadar'],flow:'Andheri mein masti aur lunch, shaam ko Bandra'},
- {area:'Malad–Goregaon',acts:['Trampoline @ Bounce, Inorbit Malad','Arcade date @ Timezone, Oberoi Mall'],lunch:['Dal chawal 💛','Italian','Mexican','South Indian','Chinese'],eve:[['Sunset @ Gorai beach café','6:30 pm'],['Japanese cheesecake @ Harajuku Bakehouse, Borivali East','7:00 pm'],['Mithai & chaat @ Bombay Sweet Shop, Borivali','7:00 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm']],travel:['Local train via Dadar','Local + Metro via Ghatkopar'],flow:'Pehle jump ya games, phir lunch, shaam ko kuch meetha ya sunset'},
- {area:'BKC',acts:['Second Nature art show @ NMACC','World of Christmas @ Jio World Drive (23–27 Dec, 2 pm se)'],lunch:['NMACC Arts Café','Dal chawal 💛','Italian','Continental','Lebanese'],eve:[['Christmas lights @ Jio World Drive (23–27 Dec)','7:45 pm'],['Japanese cheesecake @ Harajuku Bakehouse, Jio World Drive','7:45 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm']],travel:['Local till Kurla + auto','Local till Bandra + auto'],flow:'Art aur lights, sab paas-paas'},
- {area:'Worli–Lower Parel',acts:['Cycling on Worli Promenade'],lunch:['Luna Et Sol, Lower Parel','Dal chawal 💛','Italian','Continental'],eve:[['Mithai & chaat @ Bombay Sweet Shop, Byculla','7:30 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm']],travel:['Local via Dadar + taxi','Local via Dadar + Metro'],flow:'Samundar ke saath cycling, fancy lunch, shaam ko meetha'},
+ {area:'Andheri West',acts:['Neon paint party @ Neon Splash','Escape room @ Mystery Rooms'],lunch:['Beige café, Four Bungalows','Dal chawal 💛','Italian','Chinese','South Indian'],eve:[['Hot chocolate @ Chantilly, Bandra','7:30 pm'],['Build-your-own gelato @ Miyo, Pali Hill','7:30 pm'],['Sunset walk @ Joggers Park, Bandra','7:30 pm']],travel:['Local + Metro via Ghatkopar','Local train via Dadar'],flow:'Andheri mein masti aur lunch, shaam ko Bandra'},
+ {area:'Malad–Goregaon',acts:['Trampoline @ Bounce, Inorbit Malad','Arcade date @ Timezone, Oberoi Mall'],lunch:['Dal chawal 💛','Italian','Mexican','South Indian','Chinese'],eve:[['Sunset @ Gorai beach café','6:30 pm'],['Japanese cheesecake @ Harajuku Bakehouse, Borivali East','7:00 pm'],['Mithai & chaat @ Bombay Sweet Shop, Borivali','7:00 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm'],['Build-your-own gelato @ Miyo, Pali Hill','7:30 pm']],travel:['Local train via Dadar','Local + Metro via Ghatkopar'],flow:'Pehle jump ya games, phir lunch, shaam ko kuch meetha ya sunset'},
+ {area:'BKC',acts:['Second Nature art show @ NMACC','World of Christmas @ Jio World Drive (23–27 Dec, 2 pm se)'],lunch:['NMACC Arts Café','Dal chawal 💛','Italian','Continental','Lebanese'],eve:[['Christmas lights @ Jio World Drive (23–27 Dec)','7:45 pm'],['Japanese cheesecake @ Harajuku Bakehouse, Jio World Drive','7:45 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm'],['Build-your-own gelato @ Miyo, Pali Hill','7:30 pm']],travel:['Local till Kurla + auto','Local till Bandra + auto'],flow:'Art aur lights, sab paas-paas'},
+ {area:'Worli–Lower Parel',acts:['Cycling on Worli Promenade'],lunch:['Luna Et Sol, Lower Parel','Dal chawal 💛','Italian','Continental'],eve:[['Mithai & chaat @ Bombay Sweet Shop, Byculla','7:30 pm'],['Hot chocolate @ Chantilly, Bandra','7:30 pm'],['Build-your-own gelato @ Miyo, Pali Hill','7:30 pm']],travel:['Local via Dadar + taxi','Local via Dadar + Metro'],flow:'Samundar ke saath cycling, fancy lunch, shaam ko meetha'},
  {area:'Gorai–Uttan',acts:['Uttan Lighthouse (sirf 3–5:30 pm)'],lunch:['Beach café @ Gorai','Dal chawal 💛','South Indian'],eve:[['Samundar view from the lighthouse','5:30 pm']],travel:['Local till Bhayandar + bus/auto','Local till Borivali + auto'],flow:'Pehle Gorai mein lunch, 3 baje lighthouse'},
  {area:'Vasai',acts:['Go-karting + rides @ ThrillVille'],lunch:['Dal chawal 💛','Chinese','South Indian'],eve:[['Ek aur round of rides 🎢','6:15 pm']],travel:['Local via Dadar','Vasai–Diva train'],flow:'Poora din ThrillVille'}];
 const ALL=Z.flatMap((z,zi)=>z.acts.map((a,ai)=>[zi,ai]));
